@@ -145,6 +145,25 @@ img { display: block; }
 }
 .product-card .price { color: var(--muted); white-space: nowrap; }
 
+/* Shop-side: produkter i et gitter med tre pr. række */
+.shop { padding: 24px var(--gutter) 0; }
+.shop-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+.shop-title {
+  margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: 11.5px;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.shop-count { font-family: var(--f-serif); font-size: 14px; color: var(--muted); }
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 24px; }
+.shop-card { display: flex; flex-direction: column; }
+.shop-card:hover { opacity: 1; }
+.shop-card-img { display: block; aspect-ratio: 4 / 5; background: #E9E7E2; overflow: hidden; margin-bottom: 18px; }
+.shop-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.shop-card:hover .shop-card-img img { transform: scale(1.03); }
+.shop-card-label { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #9A7B55; margin-bottom: 8px; }
+.shop-card-name { font-family: var(--f-serif); font-weight: 500; font-size: 19px; line-height: 1.25; }
+.shop-card-type { font-size: 13px; margin-top: 2px; }
+.shop-card-price { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
 /* Footer i én række: logo til venstre, links-grupper i midten, nyhedsbrev til højre */
 .site-footer {
   padding: 28px var(--gutter) 40px; display: grid; align-items: start; column-gap: 40px;
@@ -289,6 +308,12 @@ img { display: block; }
   .buybox { position: static; max-width: none; padding-top: 28px; padding-bottom: 32px; gap: 32px; }
   .sizes { gap: 3px; }
   .related { padding-top: 64px; }
+.shop { padding-top: 8px; }
+.shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 12px; }
+.shop-card-img { margin-bottom: 12px; }
+.shop-card-label { font-size: 9.5px; margin-bottom: 6px; }
+.shop-card-name { font-size: 16px; }
+.shop-card-type, .shop-card-price { font-size: 12px; }
   .site-footer {
     padding-top: 56px; grid-template-columns: 1fr;
     grid-template-areas: "news" "logo" "groups" "currency";
@@ -308,7 +333,7 @@ img { display: block; }
   <div class="side">
     <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
     <nav class="main-nav caps" aria-label="Main menu">
-      <a href="#">Shop</a>
+      <a href="shop.html">Shop</a>
       <a href="#">Explore</a>
     </nav>
   </div>
@@ -448,7 +473,7 @@ img { display: block; }
   </div>
   <nav class="menu-nav caps" aria-label="Main menu">
     <a href="#">New in</a>
-    <a href="#">Shop all</a>
+    <a href="shop.html">Shop all</a>
     <p class="menu-label">Shoes</p>
     <a href="produkt-sandal.html">Sandal</a>
     <a href="produkt-mule-brun.html">Mule, brown</a>

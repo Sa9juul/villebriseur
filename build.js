@@ -112,7 +112,7 @@ const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
   </div>
   <nav class="menu-nav caps" aria-label="Main menu">
     <a href="#">New in</a>
-    <a href="#">Shop all</a>
+    <a href="shop.html">Shop all</a>
     <p class="menu-label">Shoes</p>
 ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
     <p class="menu-label">Villebriseur</p>
@@ -183,3 +183,24 @@ for (const p of products) {
     .replace('<!--MENU-->', () => menu)
     .replace('<!--FOOTER-->', () => footer));
 }
+
+// Shop-side: alle produkter i et gitter
+function shopCard(p) {
+  const img = cardImageFor(p);
+  const pic = img
+    ? `<img src="${img.src}" alt="${esc(img.alt)}" loading="lazy">`
+    : `<span class="img-placeholder" aria-hidden="true"></span>`;
+  return `    <a href="${pageFor(p)}" class="shop-card">
+      <span class="shop-card-img">${pic}</span>
+      <span class="shop-card-label">New arrival</span>
+      <span class="shop-card-name">${esc(p.navn)}</span>
+      ${p.type ? `<span class="shop-card-type">${esc(p.type)}</span>` : ''}
+      <span class="shop-card-price">${esc(p.pris)} DKK</span>
+    </a>`;
+}
+const shopTpl = fs.readFileSync(path.join(SRC, 'shop.html'), 'utf8');
+write('shop.html', shopTpl
+  .replace('{{ANTAL}}', () => String(products.length))
+  .replace('<!--SHOPKORT-->', () => products.map(shopCard).join('\n'))
+  .replace('<!--MENU-->', () => menu)
+  .replace('<!--FOOTER-->', () => footer));
