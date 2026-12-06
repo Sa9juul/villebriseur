@@ -67,36 +67,42 @@ function card(p, override) {
     </a>`;
 }
 
-const footer = `  <div class="footer-grid">
-    <div class="footer-news">
-      <p class="footer-title">Join our mailing list</p>
-      <p>Receive first access to new styles, exclusive content and news from Villebriseur.</p>
-      <form class="newsletter" onsubmit="event.preventDefault(); const i = this.querySelector('input'); i.value = ''; i.placeholder = 'Thank you';">
-        <label for="nl-email" class="sr-only">Email</label>
-        <input id="nl-email" type="email" required placeholder="Enter email">
-        <button type="submit" aria-label="Subscribe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </form>
+const footer = `  <form class="newsletter" onsubmit="event.preventDefault(); const i = this.querySelector('input'); i.value = ''; i.placeholder = 'Thank you';">
+    <label for="nl-email" class="footer-heading">Subscribe to our newsletter</label>
+    <div class="newsletter-row">
+      <input id="nl-email" type="email" required placeholder="Your email">
+      <button type="submit">Subscribe</button>
     </div>
-    <div class="footer-locale">
-      <p><span class="footer-label">Language:</span> English</p>
-      <p><span class="footer-label">Country:</span> Denmark / DKK</p>
-    </div>
-    <nav class="footer-links" aria-label="About Villebriseur">
-      <a href="#">Our Story</a>
-      <a href="#">Our Production</a>
-      <a href="#">Material &amp; Care</a>
-      <a href="#">Instagram</a>
-    </nav>
-    <nav class="footer-links" aria-label="Customer care">
-      <a href="#">Contact</a>
-      <a href="#">FAQ</a>
-      <a href="#">Shipping</a>
-      <a href="#">Returns</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms &amp; Conditions</a>
-    </nav>
+  </form>
+  <a href="index.html" class="footer-logo"><img src="images/logo.png" alt="Villebriseur" width="320" height="18"></a>
+  <div class="footer-groups">
+    <details class="footer-group">
+      <summary>Brand<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="footer-group-links">
+        <a href="#">Our Story</a>
+        <a href="#">Our Production</a>
+        <a href="#">Material &amp; Care</a>
+        <a href="#">Instagram</a>
+      </div>
+    </details>
+    <details class="footer-group">
+      <summary>Customer service<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="footer-group-links">
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </div>
+    </details>
+    <details class="footer-group">
+      <summary>Legal<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="footer-group-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </details>
   </div>
-  <span class="copyright">© 2026 Villebriseur</span>`;
+  <span class="footer-currency">DKK</span>`;
 
 // Menuen (åbnes fra header-knappen) – samme på alle sider
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
