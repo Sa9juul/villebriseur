@@ -135,15 +135,28 @@ img { display: block; }
 }
 .product-card .price { color: var(--muted); white-space: nowrap; }
 
-/* Footer: nyhedsbrev, logo, tre links-grupper der kan foldes ud, valuta */
+/* Footer i én række: logo til venstre, links-grupper i midten, nyhedsbrev til højre */
 .site-footer {
-  padding: 120px var(--gutter) 40px; display: flex; flex-direction: column; align-items: flex-start;
+  padding: 28px var(--gutter) 40px; display: grid; align-items: start; column-gap: 40px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "logo groups news" ". . currency";
   color: var(--ink);
 }
 .footer-heading, .footer-group summary, .footer-currency {
   font-family: var(--f-serif); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
 }
-.newsletter { width: 100%; max-width: 400px; }
+.footer-logo { grid-area: logo; line-height: 0; padding-top: 4px; }
+.footer-logo img { height: 13px; width: auto; }
+.footer-groups { grid-area: groups; display: flex; gap: 64px; align-items: flex-start; }
+.footer-group summary {
+  display: flex; align-items: center; gap: 10px; list-style: none; cursor: pointer; white-space: nowrap;
+}
+.footer-group summary::-webkit-details-marker { display: none; }
+.footer-group summary svg { transition: transform .2s; }
+.footer-group[open] summary svg { transform: rotate(180deg); }
+.footer-group-links { display: flex; flex-direction: column; padding: 12px 0 0; font-family: var(--f-serif); font-size: 15px; }
+.footer-group-links a { padding: 4px 0; }
+.newsletter { grid-area: news; justify-self: end; width: 100%; max-width: 330px; }
 .footer-heading { display: block; }
 .newsletter-row { display: flex; align-items: center; margin-top: 8px; border-bottom: 1px solid var(--line); }
 .newsletter:focus-within .newsletter-row { border-bottom-color: var(--ink); }
@@ -157,19 +170,15 @@ img { display: block; }
   height: 40px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
   font-family: var(--f-serif); font-size: 14px;
 }
-.footer-logo { margin-top: 28px; line-height: 0; }
-.footer-logo img { height: 13px; width: auto; }
-.footer-groups { width: 100%; margin-top: 28px; }
-.footer-group summary {
-  display: flex; justify-content: space-between; align-items: center; padding: 11px 0;
-  list-style: none; cursor: pointer;
+.footer-currency { grid-area: currency; justify-self: end; margin-top: 28px; }
+/* Mellemstore skærme: logo og links til venstre, nyhedsbrev til højre */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+    grid-template-areas: "logo news" "groups news" ". currency";
+  }
+  .footer-groups { margin-top: 28px; gap: 40px; }
 }
-.footer-group summary::-webkit-details-marker { display: none; }
-.footer-group summary svg { transition: transform .2s; }
-.footer-group[open] summary svg { transform: rotate(180deg); }
-.footer-group-links { display: flex; flex-direction: column; padding: 2px 0 14px; font-family: var(--f-serif); font-size: 15px; }
-.footer-group-links a { padding: 4px 0; }
-.footer-currency { margin-top: 80px; }
 
 /* Produktside */
 .pdp { display: flex; flex-wrap: wrap; align-items: flex-start; }
@@ -270,5 +279,14 @@ img { display: block; }
   .buybox { position: static; max-width: none; padding-top: 28px; padding-bottom: 32px; gap: 32px; }
   .sizes { gap: 3px; }
   .related { padding-top: 64px; }
-  .site-footer { padding-top: 72px; }
+  .site-footer {
+    padding-top: 56px; grid-template-columns: 1fr;
+    grid-template-areas: "news" "logo" "groups" "currency";
+  }
+  .newsletter { justify-self: start; max-width: none; }
+  .footer-logo { margin-top: 28px; }
+  .footer-groups { flex-direction: column; align-items: stretch; gap: 0; margin-top: 20px; }
+  .footer-group summary { justify-content: space-between; padding: 11px 0; }
+  .footer-group-links { padding: 2px 0 14px; }
+  .footer-currency { justify-self: start; margin-top: 56px; }
 }

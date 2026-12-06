@@ -67,14 +67,7 @@ function card(p, override) {
     </a>`;
 }
 
-const footer = `  <form class="newsletter" onsubmit="event.preventDefault(); const i = this.querySelector('input'); i.value = ''; i.placeholder = 'Thank you';">
-    <label for="nl-email" class="footer-heading">Subscribe to our newsletter</label>
-    <div class="newsletter-row">
-      <input id="nl-email" type="email" required placeholder="Your email">
-      <button type="submit">Subscribe</button>
-    </div>
-  </form>
-  <a href="index.html" class="footer-logo"><img src="images/logo.png" alt="Villebriseur" width="320" height="18"></a>
+const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo.png" alt="Villebriseur" width="320" height="18"></a>
   <div class="footer-groups">
     <details class="footer-group">
       <summary>Brand<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -102,6 +95,13 @@ const footer = `  <form class="newsletter" onsubmit="event.preventDefault(); con
       </div>
     </details>
   </div>
+  <form class="newsletter" onsubmit="event.preventDefault(); const i = this.querySelector('input'); i.value = ''; i.placeholder = 'Thank you';">
+    <label for="nl-email" class="footer-heading">Subscribe to our newsletter</label>
+    <div class="newsletter-row">
+      <input id="nl-email" type="email" required placeholder="Your email">
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
   <span class="footer-currency">DKK</span>`;
 
 // Menuen (åbnes fra header-knappen) – samme på alle sider
