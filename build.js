@@ -81,7 +81,7 @@ const footer = `    <nav class="footer-nav caps" aria-label="Footer">
 // Menuen (åbnes fra header-knappen) – samme på alle sider
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
   <div class="menu-head">
-    <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="250" height="16"></a>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="278" height="16"></a>
     <button class="icon-btn menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <nav class="menu-nav caps" aria-label="Main menu">
