@@ -39,7 +39,7 @@ img { display: block; }
 /* Header */
 .site-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 28px var(--gutter);
+  padding: 44px var(--gutter) 64px;
 }
 .site-header.overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
 .site-header .side { flex: 1 1 0; display: flex; }
@@ -221,7 +221,7 @@ img { display: block; }
 /* Mobil */
 @media (max-width: 720px) {
   :root { --gutter: 16px; }
-  .site-header { padding-top: 16px; padding-bottom: 16px; }
+  .site-header { padding-top: 20px; padding-bottom: 28px; }
   .site-header nav { gap: 16px; }
   .site-header .logo img { height: 12px; }
   .site-header .main-nav { display: none; }
@@ -230,13 +230,6 @@ img { display: block; }
   /* Fuldskærms-hero med et stående billede (hero-mobil.jpg) */
   .hero { aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 520px; }
   .hero img { object-position: var(--pos-m, 22% 50%); }
-  .hero-extra::before { content: none; }
-  /* Blød lys toning øverst, så menu og kurv kan læses oven på billedet */
-  .hero::before {
-    content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; z-index: 1;
-    background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
-    pointer-events: none;
-  }
   .tile { padding-top: 20px; padding-bottom: 20px; }
   .tile-about { height: 480px; }
   .hide-mobile { display: none; }

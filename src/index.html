@@ -11,26 +11,27 @@
 </head>
 <body>
 
+<header class="site-header">
+  <div class="side">
+    <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+    <nav class="main-nav caps" aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#">Collections</a>
+      <a href="#">Shop</a>
+    </nav>
+  </div>
+  <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="278" height="16"></a>
+  <nav class="side account-nav caps" aria-label="Search, account and cart">
+    <a href="#" class="hide-mobile">Search</a>
+    <a href="#" class="hide-mobile">Account</a>
+    <a href="#">Cart (<span data-cart-count>0</span>)</a>
+  </nav>
+</header>
+
 <section class="hero">
   <picture>
     <img src="images/hero-walk.jpg" alt="Model in a black leather jacket and black pumps walking through a sunlit stone hall" style="--pos-d: 50% 60%; --pos-m: 76% 50%">
   </picture>
-  <header class="site-header overlay">
-    <div class="side">
-      <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
-      <nav class="main-nav caps" aria-label="Main menu">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="#">Collections</a>
-        <a href="#">Shop</a>
-      </nav>
-    </div>
-    <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="278" height="16"></a>
-    <nav class="side account-nav caps" aria-label="Search, account and cart">
-      <a href="#" class="hide-mobile">Search</a>
-      <a href="#" class="hide-mobile">Account</a>
-      <a href="#">Cart (<span data-cart-count>0</span>)</a>
-    </nav>
-  </header>
   <a href="#" class="hero-link caps-wide">Collection 01</a>
 </section>
 
