@@ -67,21 +67,41 @@ function card(p, override) {
     </a>`;
 }
 
-const footer = `    <nav class="footer-nav caps" aria-label="Footer">
-      <a href="#">Contact</a>
-      <a href="#">Shipping &amp; returns</a>
-      <a href="#">Terms</a>
+const footer = `  <div class="footer-grid">
+    <div class="footer-news">
+      <p class="footer-title">Join our mailing list</p>
+      <p>Receive first access to new styles, exclusive content and news from Villebriseur.</p>
+      <form class="newsletter" onsubmit="event.preventDefault(); const i = this.querySelector('input'); i.value = ''; i.placeholder = 'Thank you';">
+        <label for="nl-email" class="sr-only">Email</label>
+        <input id="nl-email" type="email" required placeholder="Enter email">
+        <button type="submit" aria-label="Subscribe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </form>
+    </div>
+    <div class="footer-locale">
+      <p><span class="footer-label">Language:</span> English</p>
+      <p><span class="footer-label">Country:</span> Denmark / DKK</p>
+    </div>
+    <nav class="footer-links" aria-label="About Villebriseur">
+      <a href="#">Our Story</a>
+      <a href="#">Our Production</a>
+      <a href="#">Material &amp; Care</a>
       <a href="#">Instagram</a>
     </nav>
-    <div class="wordmark" role="img" aria-label="Villebriseur">
-      ${'VILLEBRISEUR'.split('').map((c) => `<span aria-hidden="true">${c}</span>`).join('')}
-    </div>
-    <span class="copyright">© 2026 Villebriseur</span>`;
+    <nav class="footer-links" aria-label="Customer care">
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </nav>
+  </div>
+  <span class="copyright">© 2026 Villebriseur</span>`;
 
 // Menuen (åbnes fra header-knappen) – samme på alle sider
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
   <div class="menu-head">
-    <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="278" height="16"></a>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="320" height="18"></a>
     <button class="icon-btn menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <nav class="menu-nav caps" aria-label="Main menu">

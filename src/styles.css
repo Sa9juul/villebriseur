@@ -75,7 +75,7 @@ img { display: block; }
 }
 /* Logoet er et billede (images/logo.png) */
 .logo:has(img) { margin-right: 0; line-height: 0; }
-.site-header .logo img, .menu-head .logo img { display: block; position: static; height: 16px; width: auto; max-width: none; object-fit: contain; }
+.site-header .logo img, .menu-head .logo img { display: block; position: static; height: 18.4px; width: auto; max-width: none; object-fit: contain; }
 
 /* Menu: panel fra venstre på desktop, fuld skærm på mobil */
 .menu {
@@ -135,31 +135,35 @@ img { display: block; }
 }
 .product-card .price { color: var(--muted); white-space: nowrap; }
 
-/* Footer */
-.site-footer { padding: 120px var(--gutter) 40px; display: flex; flex-direction: column; gap: 120px; }
-.site-footer.tight { padding-top: 140px; gap: 72px; }
-.footer-bottom { display: flex; flex-direction: column; gap: 72px; }
+/* Footer: nyhedsbrev, sprog/land og to kolonner med links */
+.site-footer {
+  padding: 160px var(--gutter) 40px; display: flex; flex-direction: column; gap: 96px;
+  font-size: 13px; line-height: 1.5; color: var(--ink);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; align-items: start; }
+.footer-news { max-width: 420px; }
+.footer-news p { margin: 0; }
+.footer-title { font-family: var(--f-serif); font-style: italic; font-size: 20px; margin-bottom: 10px !important; }
+.footer-locale p { margin: 0 0 28px; display: flex; flex-direction: column; gap: 6px; }
+.footer-label { color: var(--muted); }
+.footer-links { display: flex; flex-direction: column; }
+.footer-links a { padding: 5px 0; }
+.footer-links a:first-child { padding-top: 0; }
 .newsletter {
-  display: flex; align-items: flex-end; width: 100%; max-width: 420px; margin: 0 auto;
-  border-bottom: 1px solid var(--ink);
+  display: flex; align-items: center; width: 100%; margin-top: 36px;
+  border-bottom: 1px solid var(--muted);
 }
 .newsletter input {
-  flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; padding: 0;
-  font-family: var(--f-body); font-weight: 300; font-size: 14px; color: var(--ink);
+  flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; padding: 0;
+  font-family: var(--f-body); font-weight: 300; font-size: 13px; color: var(--ink);
 }
+.newsletter input::placeholder { color: var(--muted); }
 .newsletter input:focus { outline: none; }
-.newsletter:focus-within { border-bottom-width: 2px; }
+.newsletter:focus-within { border-bottom-color: var(--ink); }
 .newsletter button {
-  height: 48px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
+  height: 44px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
 }
-.footer-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 28px; }
-.footer-nav a { padding: 14px 0; }
-.wordmark {
-  display: flex; justify-content: space-between;
-  font-family: var(--f-logo); font-weight: 300; font-stretch: 150%;
-  font-size: 8.4vw; line-height: .9;
-}
-.copyright { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.copyright { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
 /* Produktside */
 .pdp { display: flex; flex-wrap: wrap; align-items: flex-start; }
@@ -223,7 +227,7 @@ img { display: block; }
   :root { --gutter: 16px; }
   .site-header { padding-top: 20px; padding-bottom: 28px; }
   .site-header nav { gap: 16px; }
-  .site-header .logo img { height: 12px; }
+  .site-header .logo img { height: 13.8px; }
   .site-header .main-nav { display: none; }
   .site-header .account-nav a { padding: 14px 0; }
   .site-header .menu-toggle { display: flex; }
@@ -260,7 +264,9 @@ img { display: block; }
   .buybox { position: static; max-width: none; padding-top: 28px; padding-bottom: 32px; gap: 32px; }
   .sizes { gap: 3px; }
   .related { padding-top: 64px; }
-  .site-footer, .site-footer.tight { padding-top: 72px; gap: 56px; }
-  .footer-bottom { gap: 48px; }
-  .footer-nav { justify-content: flex-start; gap: 0 24px; }
+  .site-footer { padding-top: 88px; gap: 56px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+  .footer-news, .footer-locale { grid-column: 1 / -1; }
+  .footer-locale { display: flex; gap: 40px; }
+  .footer-locale p { margin: 0; }
 }
