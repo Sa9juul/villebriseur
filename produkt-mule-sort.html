@@ -213,60 +213,65 @@ img { display: block; }
   .footer-groups { margin-top: 28px; gap: 40px; }
 }
 
-/* Produktside */
-.pdp { display: flex; flex-wrap: wrap; align-items: flex-start; }
-.gallery-wrap { flex: 999 1 560px; min-width: 0; position: relative; }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+/* Produktside: store billeder under hinanden til venstre, info til højre */
+.pdp {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px;
+  align-items: start; padding: 0 var(--gutter);
+}
+.gallery-wrap { min-width: 0; position: relative; justify-self: end; width: 100%; max-width: 600px; }
+.gallery { display: flex; flex-direction: column; gap: 16px; }
 .gallery-count { display: none; }
-.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-/* Ulige antal billeder: det første fylder hele bredden, så gitteret går op */
-.gallery img:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #E9E7E2; }
 .img-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; background: #EEEAE6; }
-.buybox {
-  flex: 1 1 360px; max-width: 440px; padding: 56px var(--gutter);
-  display: flex; flex-direction: column; gap: 40px;
-  position: sticky; top: 0;
-}
-.buybox-title {
-  display: flex; justify-content: space-between; gap: 16px;
-  font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
-}
-.buybox-title h1 { margin: 0; font-size: 13px; font-weight: 400; }
-.field { display: flex; flex-direction: column; gap: 14px; border: 0; margin: 0; padding: 0; min-width: 0; }
-.field-label { margin: 0; padding: 0; color: var(--muted); }
-.field-row { display: flex; justify-content: space-between; color: var(--muted); }
-.field-row a { text-decoration: underline; text-underline-offset: 4px; }
 
-.swatches { display: flex; gap: 8px; }
-.swatch {
-  width: 44px; height: 44px; padding: 5px; display: flex; cursor: pointer;
-  background: var(--paper); border: 1px solid var(--paper);
+.buybox {
+  max-width: 420px; padding: 4px 0 40px; display: flex; flex-direction: column;
+  position: sticky; top: 24px; font-size: 13px; line-height: 1.6;
 }
-.swatch span { flex: 1; }
+.buybox p { margin: 0; }
+.buybox-type { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.buybox-name { margin: 8px 0 0; font-size: 13px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.buybox-price { margin-top: 6px !important; letter-spacing: .06em; }
+.buybox-desc { margin-top: 24px !important; color: var(--body); }
+
+.field { display: flex; flex-direction: column; gap: 12px; border: 0; margin: 24px 0 0; padding: 0; min-width: 0; }
+.field-label { margin: 0; padding: 0; }
+.field-row { display: flex; justify-content: flex-end; }
+.field-row a { text-decoration: underline; text-underline-offset: 3px; }
+
+.swatches { display: flex; gap: 10px; }
+.swatch {
+  width: 30px; height: 30px; padding: 3px; display: flex; cursor: pointer; border-radius: 50%;
+  background: transparent; border: 1px solid transparent;
+}
+.swatch span { flex: 1; border-radius: 50%; }
 .swatch[aria-pressed="true"] { border-color: var(--ink); }
 
-.sizes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sizes { display: flex; flex-wrap: wrap; gap: 4px; }
 .size {
-  height: 46px; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
-  font-size: 13px; font-weight: 300; cursor: pointer;
+  min-width: 40px; height: 32px; padding: 0 8px; background: transparent; color: var(--ink);
+  border: 1px solid transparent; font-family: inherit; font-size: 13px; font-weight: 300; cursor: pointer;
 }
-.size:hover { border-color: var(--ink); }
-.size[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.size:hover { border-color: var(--line); }
+.size[aria-pressed="true"] { border-color: var(--ink); }
 
+.buy { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
 .cta {
-  height: 54px; background: var(--ink); color: var(--paper); border: 0; cursor: pointer;
-  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  height: 48px; background: transparent; color: var(--ink); border: 1px solid var(--ink); cursor: pointer;
+  font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  transition: background .2s, color .2s;
 }
-.cta:hover { opacity: .85; }
+.cta:hover { background: var(--ink); color: var(--paper); }
+.buy-note { text-align: center; font-size: 12px; color: var(--muted); }
 
-.accordion { border-top: 1px solid var(--line); }
-.accordion-item { border-bottom: 1px solid var(--line); }
+.accordion { margin-top: 32px; }
 .accordion-item button {
-  width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center;
-  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 10px 0; background: none; border: 0;
+  color: var(--ink); cursor: pointer; font-family: inherit; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
 }
-.accordion-item .sign { font-size: 16px; letter-spacing: 0; }
-.accordion-item p { margin: 0 0 20px; font-size: 14px; line-height: 1.7; color: var(--body); }
+.accordion-item .chev { transition: transform .2s; }
+.accordion-item button[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.accordion-item p { margin: 0 0 14px; color: var(--body); }
 
 .related { padding: 140px var(--gutter) 0; }
 
@@ -294,30 +299,27 @@ img { display: block; }
   .product-card { gap: 10px; }
   .product-card .meta { flex-direction: column; gap: 2px; font-size: 11px; }
 
-  /* Galleri: swipe mellem billederne i fuld bredde */
+  /* Produktside på mobil: én kolonne; swipe mellem billederne i fuld bredde */
+  .pdp { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .gallery-wrap { max-width: none; }
   .gallery {
-    display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory;
+    flex-direction: row; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory;
     scrollbar-width: none; overscroll-behavior-x: contain;
   }
   .gallery::-webkit-scrollbar { display: none; }
-  .gallery img,
-  .gallery img:first-child:nth-last-child(odd) {
-    flex: 0 0 100%; aspect-ratio: 4 / 5; scroll-snap-align: start;
-  }
+  .gallery img { flex: 0 0 100%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
   .gallery-count {
     display: block; position: absolute; right: var(--gutter); bottom: 16px; margin: 0;
     background: var(--paper); padding: 6px 10px; font-variant-numeric: tabular-nums;
   }
-
-  .buybox { position: static; max-width: none; padding-top: 28px; padding-bottom: 32px; gap: 32px; }
-  .sizes { gap: 3px; }
+  .buybox { position: static; max-width: none; padding: 24px var(--gutter) 32px; }
   .related { padding-top: 64px; }
-.shop { padding-top: 8px; }
-.shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 12px; }
-.shop-card-img { margin-bottom: 12px; }
-.shop-card-label { font-size: 9.5px; margin-bottom: 6px; }
-.shop-card-name { font-size: 16px; }
-.shop-card-type, .shop-card-price { font-size: 12px; }
+  .shop { padding-top: 8px; }
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 12px; }
+  .shop-card-img { margin-bottom: 12px; }
+  .shop-card-label { font-size: 9.5px; margin-bottom: 6px; }
+  .shop-card-name { font-size: 16px; }
+  .shop-card-type, .shop-card-price { font-size: 12px; }
   .site-footer {
     padding-top: 56px; grid-template-columns: 1fr;
     grid-template-areas: "news" "logo" "groups" "currency";
@@ -364,21 +366,21 @@ img { display: block; }
   </div>
 
   <div class="buybox">
-    <div class="buybox-title">
-      <h1>Mule, black</h1>
-      <span>[PRICE] DKK</span>
-    </div>
+    <p class="buybox-type">Mule with ruched vamp and bow</p>
+    <h1 class="buybox-name">Mule, black</h1>
+    <p class="buybox-price">[PRICE] DKK</p>
+    <p class="buybox-desc">[A short description of the style.]</p>
 
     <fieldset class="field">
-      <legend class="field-label caps" id="color-name">Black</legend>
+      <legend class="field-label">Color: <span id="color-name">Black</span></legend>
       <div class="swatches">
         <button class="swatch" data-color="Black" aria-pressed="true" aria-label="Black"><span style="background:#111111"></span></button>
       </div>
     </fieldset>
 
     <div class="field">
-      <div class="field-row caps">
-        <span id="size-label">Size</span>
+      <div class="field-row">
+        <span id="size-label" class="sr-only">Size</span>
         <a href="#">Size guide</a>
       </div>
       <div class="sizes" role="group" aria-labelledby="size-label">
@@ -392,19 +394,22 @@ img { display: block; }
       </div>
     </div>
 
-    <button class="cta" id="cta">Select size</button>
+    <div class="buy">
+      <button class="cta" id="cta">Select size</button>
+      <p class="buy-note">[Delivery time]</p>
+    </div>
 
     <div class="accordion">
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-1"><span>Details</span><span class="sign" aria-hidden="true">+</span></button>
-        <p id="acc-1" hidden>[About the style and fit.]</p>
+        <button aria-expanded="true" aria-controls="acc-1"><span>Details</span><svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <p id="acc-1">[About the style and fit.]</p>
       </div>
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-2"><span>Materials &amp; care</span><span class="sign" aria-hidden="true">+</span></button>
+        <button aria-expanded="false" aria-controls="acc-2"><span>Materials &amp; care</span><svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <p id="acc-2" hidden>[Upper, lining, sole and care.]</p>
       </div>
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-3"><span>Shipping &amp; returns</span><span class="sign" aria-hidden="true">+</span></button>
+        <button aria-expanded="false" aria-controls="acc-3"><span>Shipping &amp; returns</span><svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <p id="acc-3" hidden>[Delivery times, shipping and returns.]</p>
       </div>
     </div>
@@ -578,12 +583,10 @@ window.VBCart = (function () {
       const open = btn.getAttribute('aria-expanded') === 'true';
       document.querySelectorAll('.accordion-item > button').forEach((b) => {
         b.setAttribute('aria-expanded', 'false');
-        b.querySelector('.sign').textContent = '+';
         document.getElementById(b.getAttribute('aria-controls')).hidden = true;
       });
       if (!open) {
         btn.setAttribute('aria-expanded', 'true');
-        btn.querySelector('.sign').textContent = '−';
         document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
       }
     });

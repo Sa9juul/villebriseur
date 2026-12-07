@@ -175,6 +175,8 @@ for (const p of products) {
   write(pageFor(p), productTpl
     .replace(/\{\{NAVN\}\}/g, () => esc(p.navn))
     .replace('{{PRIS}}', () => esc(p.pris))
+    .replace('{{TYPE}}', () => esc(p.type || ''))
+    .replace('{{BESKRIVELSE}}', () => esc(p.beskrivelse || '[A short description of the style.]'))
     .replace('{{FOERSTE_FARVE}}', () => esc(p.farver[0].navn))
     .replace('<!--GALLERI-->', () => gallery)
     .replace('{{ANTAL_BILLEDER}}', () => String(imgs.length))
