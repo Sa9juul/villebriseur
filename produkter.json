@@ -18,12 +18,6 @@
       "The sandal worn with black jeans",
       "Model sitting on stone steps in Villebriseur sandals",
       "Close-up of the black leather toe"
-    ],
-    "relaterede": [
-      { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/05.jpg", "tekst": "Black mule with bow, side view" },
-      { "id": "mule-brun", "navn": "Elle Boot", "billede": "images/produkter/mule-brun/01.jpg", "tekst": "Elle Boot in black leather, side view" },
-      { "id": "mule-sort", "navn": "Mule with bow", "billede": "images/produkter/mule-sort/07.jpg", "tekst": "Close-up of a black mule with ruched vamp and bow" },
-      { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/06.jpg", "tekst": "Black mule with ruched vamp and sculptural heel, side view" }
     ]
   },
   {
@@ -42,21 +36,17 @@
     ]
   },
   {
-    "id": "mule-sort",
-    "navn": "Mule, black",
-    "type": "Mule with ruched vamp and bow",
-    "pris": "[PRICE]",
-    "farver": [{ "navn": "Black", "hex": "#111111" }],
-    "billedtekster": [
-      "Black kid leather mule with ruched vamp and bow",
-      "Black mule with bow on a travertine plinth",
-      "Black mules with ruched vamp on a stone plinth",
-      "Mules worn with a light, flowing skirt",
-      "Black mule with bow, side view",
-      "Black mule with ruched vamp and sculptural heel, side view",
-      "Close-up of a black mule with ruched vamp and bow"
-    ]
-  },
+  "id": "mule-sort",
+  "navn": "Villebriseur Icon Classic",
+  "type": "Pointed-toe leather pump",
+  "pris": "[PRICE]",
+  "farver": [{ "navn": "Black", "hex": "#111111" }],
+  "korttekst": "Villebriseur Icon Classic in black leather, side view",
+  "billedtekster": [
+    "Villebriseur Icon Classic in black leather, side view",
+    "Villebriseur Icon Classic in black leather, three-quarter view"
+  ]
+},
   {
     "id": "mule-moerkebrun",
     "navn": "Villebriseur Sling-back",
