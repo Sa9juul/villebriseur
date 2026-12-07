@@ -111,6 +111,7 @@ const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
     <button class="icon-btn menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <nav class="menu-nav caps" aria-label="Main menu">
+    <a href="index.html">Home</a>
     <a href="#">New in</a>
     <a href="shop.html">Shop all</a>
     <p class="menu-label">Shoes</p>
