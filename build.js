@@ -215,7 +215,7 @@ const shopTpl = fs.readFileSync(path.join(SRC, 'shop.html'), 'utf8');
 function overview(file, title, list, bridal) {
   let html = shopTpl
     .replace('<h1 class="shop-title">Shop all</h1>', () => `<h1 class="shop-title">${esc(title)}</h1>`)
-    .replace('{{ANTAL}} styles', () => list.length ? `${list.length} styles` : 'Coming soon')
+    .replace('{{ANTAL}} styles', () => list.length ? `${list.length} style${list.length === 1 ? '' : 's'}` : 'Coming soon')
     .replace('<!--SHOPKORT-->', () => list.length
       ? list.map(shopCard).join('\n')
       : '    <p class="shop-empty">[Our bridal styles are coming soon.]</p>')

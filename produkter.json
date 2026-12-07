@@ -61,5 +61,32 @@
       "Dark brown mule with crossed straps and low heel, side view",
       "Dark brown mules with crossed straps, top view"
     ]
+  },
+  {
+    "id": "palma-bridal",
+    "kollektion": "bridal",
+    "navn": "Palma 2 Strap Sandal Bridal",
+    "type": "Ankle-strap sandal",
+    "pris": "[PRICE]",
+    "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
+    "korttekst": "Palma 2 Strap Sandal in pearl leather, side view",
+    "billedtekster": [
+      "Palma 2 Strap Sandal in pearl leather, side view",
+      "Model in an ivory blazer wearing the Palma 2 Strap Sandal in pearl"
+    ]
+  },
+  {
+    "id": "pearl-mule",
+    "kollektion": "bridal",
+    "navn": "Villebriseur Pearl Mule",
+    "type": "Pointed-toe band mule",
+    "pris": "[PRICE]",
+    "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
+    "korttekst": "Villebriseur Pearl Mule in pearl leather on a travertine plinth",
+    "billedtekster": [
+      "Villebriseur Pearl Mule in pearl leather on a travertine plinth",
+      "Bride in an ivory blazer and veil wearing the Villebriseur Pearl Mule",
+      "Villebriseur Pearl Mule from above, behind and the side"
+    ]
   }
 ]
