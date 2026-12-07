@@ -219,11 +219,14 @@ const isBridal = (p) => p.kollektion === 'bridal';
     if (seen.size < 2) return '';
     const btns = [...seen].map(([name, hex]) =>
       `    <button class="filter-btn" aria-pressed="false" data-filter="${esc(name)}"><span class="filter-dot" style="background:${esc(hex)}"></span>${esc(name)}</button>`);
-    return `  <div class="filter" role="group" aria-label="Filter by colour">
-    <span class="filter-label">Colour</span>
+    // Lille fold-ud i venstre side: "Colour" + valgt farve; listen åbnes ved klik
+    return `  <details class="filter">
+    <summary class="filter-toggle">Colour<span class="filter-current"></span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="filter-panel" role="group" aria-label="Filter by colour">
     <button class="filter-btn" aria-pressed="true" data-filter="">All</button>
 ${btns.join('\n')}
-  </div>`;
+    </div>
+  </details>`;
   }
 function overview(file, title, list, bridal) {
   let html = shopTpl

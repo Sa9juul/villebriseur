@@ -183,13 +183,23 @@ img { display: block; }
 .shop-card { display: flex; flex-direction: column; }
 .shop-card[hidden] { display: none; }
 /* Farvefilter */
-.filter {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: -12px 0 36px;
-  font-family: var(--f-serif); font-size: 14px;
+.filter { position: relative; display: inline-block; margin: -20px 0 24px; font-family: var(--f-serif); }
+.filter-toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; list-style: none; cursor: pointer;
+  font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
-.filter-label { color: var(--muted); margin-right: 4px; }
+.filter-toggle::-webkit-details-marker { display: none; }
+.filter-toggle:hover, .filter[open] .filter-toggle { color: var(--ink); }
+.filter-current { color: var(--ink); }
+.filter-toggle svg { transition: transform .2s; }
+.filter[open] .filter-toggle svg { transform: rotate(180deg); }
+.filter-panel {
+  position: absolute; top: 100%; left: -16px; z-index: 5; min-width: 180px;
+  display: grid; padding: 6px 16px 10px; background: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  font-size: 14px;
+}
 .filter-btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; border: 0; background: none;
+  display: flex; align-items: center; gap: 10px; padding: 8px 0; border: 0; background: none; text-align: left;
   color: var(--ink); font: inherit; cursor: pointer;
   text-decoration: underline 1px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s;
 }
@@ -427,14 +437,16 @@ img { display: block; }
     <h1 class="shop-title">Shop all</h1>
     <span class="shop-count">6 styles</span>
   </div>
-  <div class="filter" role="group" aria-label="Filter by colour">
-    <span class="filter-label">Colour</span>
+  <details class="filter">
+    <summary class="filter-toggle">Colour<span class="filter-current"></span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="filter-panel" role="group" aria-label="Filter by colour">
     <button class="filter-btn" aria-pressed="true" data-filter="">All</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Black"><span class="filter-dot" style="background:#111111"></span>Black</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Espresso"><span class="filter-dot" style="background:#3B2A20"></span>Espresso</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Light cognac"><span class="filter-dot" style="background:#B57A4A"></span>Light cognac</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Pearl"><span class="filter-dot" style="background:#EDE6D6"></span>Pearl</button>
-  </div>
+    </div>
+  </details>
   <div class="shop-grid">
     <a href="produkt-sandal.html" class="shop-card" data-colors="Black|Espresso|Light cognac">
       <span class="shop-card-img"><span class="shop-card-track has-second"><img src="images/produkter/sandal/01.jpg" alt="Palma 2 Strap Sandal in black leather, side view"><img src="images/produkter/sandal/02.jpg" alt="The Palma 2 Strap Sandal worn with a black blazer"></span></span>
@@ -615,7 +627,12 @@ if (filter) {
       if (show) n++;
     });
     if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
+    const current = filter.querySelector('.filter-current');
+    if (current) current.textContent = want ? `: ${want}` : '';
+    filter.open = false;
   });
+  // Klik uden for listen lukker den
+  document.addEventListener('click', (e) => { if (!filter.contains(e.target)) filter.open = false; });
 }
 })();
 </script>

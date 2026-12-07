@@ -44,6 +44,11 @@ if (filter) {
       if (show) n++;
     });
     if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
+    const current = filter.querySelector('.filter-current');
+    if (current) current.textContent = want ? `: ${want}` : '';
+    filter.open = false;
   });
+  // Klik uden for listen lukker den
+  document.addEventListener('click', (e) => { if (!filter.contains(e.target)) filter.open = false; });
 }
 })();
