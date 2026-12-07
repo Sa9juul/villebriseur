@@ -3,7 +3,7 @@
     "id": "sandal",
     "navn": "Palma 2 Strap Sandal",
     "type": "Ankle-strap sandal",
-    "pris": "[PRICE]",
+    "pris": "2,900",
     "farver": [
       { "navn": "Black", "hex": "#111111" },
       { "navn": "Espresso", "hex": "#3B2A20" },
@@ -24,7 +24,7 @@
     "id": "mule-brun",
     "navn": "Elle Boot",
     "type": "Knee-high leather boot",
-    "pris": "[PRICE]",
+    "pris": "3,600",
     "farver": [{ "navn": "Black", "hex": "#111111" }],
     "korttekst": "Elle Boot in black leather, side view",
     "billedtekster": [
@@ -39,7 +39,7 @@
   "id": "mule-sort",
   "navn": "Villebriseur Icon Classic",
   "type": "Pointed-toe leather pump",
-  "pris": "[PRICE]",
+  "pris": "2,700",
   "farver": [{ "navn": "Black", "hex": "#111111" }],
   "korttekst": "Villebriseur Icon Classic in black leather, side view",
   "billedtekster": [
@@ -52,7 +52,7 @@
     "id": "mule-moerkebrun",
     "navn": "Villebriseur Sling-back",
     "type": "Kitten-heel sling-back",
-    "pris": "[PRICE]",
+    "pris": "2,600",
     "farver": [{ "navn": "Black", "hex": "#111111" }],
     "korttekst": "Villebriseur Sling-back in black leather, side view",
     "billedtekster": [
