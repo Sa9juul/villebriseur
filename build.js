@@ -115,6 +115,10 @@ const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
     <a href="shop.html">Shop all</a>
     <p class="menu-label">Shoes</p>
 ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
+    <p class="menu-label">Explore</p>
+    <a href="the-brand.html">The brand</a>
+    <a href="icons.html">Icons</a>
+    <a href="bridal.html">Bridal</a>
     <p class="menu-label">Villebriseur</p>
     <a href="#">About Villebriseur</a>
     <a href="#">Packaging</a>
@@ -210,3 +214,19 @@ write('shop.html', shopTpl
   .replace('<!--SHOPKORT-->', () => products.map(shopCard).join('\n'))
   .replace('<!--MENU-->', () => menu)
   .replace('<!--FOOTER-->', () => footer));
+
+// Explore-undersider: én side pr. emne, bygget fra src/side.html
+const explorePages = [
+  { file: 'the-brand.html', title: 'The brand', text: '[The story behind Villebriseur.]' },
+  { file: 'icons.html', title: 'Icons', text: '[Our signature styles.]' },
+  { file: 'bridal.html', title: 'Bridal', text: '[Shoes for the wedding day.]' },
+];
+const pageTpl = fs.readFileSync(path.join(SRC, 'side.html'), 'utf8');
+for (const pg of explorePages) {
+  write(pg.file, pageTpl
+    .replace(/\{\{TITEL\}\}/g, () => esc(pg.title))
+    .replace('{{TEKST}}', () => esc(pg.text))
+    .replace(`<a href="${pg.file}">`, () => `<a href="${pg.file}" aria-current="page">`)
+    .replace('<!--MENU-->', () => menu)
+    .replace('<!--FOOTER-->', () => footer));
+}
