@@ -26,4 +26,24 @@
       });
     }, { passive: true });
   }
+
+// Farvefilter på produktoversigten
+const filter = document.querySelector('.filter');
+if (filter) {
+  const cards = document.querySelectorAll('.shop-card');
+  const count = document.querySelector('.shop-count');
+  filter.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const want = btn.dataset.filter;
+    filter.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let n = 0;
+    cards.forEach((card) => {
+      const show = !want || card.dataset.colors.split('|').includes(want);
+      card.hidden = !show;
+      if (show) n++;
+    });
+    if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
+  });
+}
 })();

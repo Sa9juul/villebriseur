@@ -200,7 +200,7 @@ function shopCard(p) {
   const pic = imgs
     ? `<span class="shop-card-track${second ? ' has-second' : ''}">${imgs}</span>`
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
-  return `    <a href="${pageFor(p)}" class="shop-card">
+  return `    <a href="${pageFor(p)}" class="shop-card" data-colors="${esc(p.farver.map((c) => c.navn).join('|'))}">
       <span class="shop-card-img">${pic}</span>
       <span class="shop-card-label">New arrival</span>
       <span class="shop-card-name">${esc(p.navn)}</span>
@@ -208,10 +208,23 @@ function shopCard(p) {
       <span class="shop-card-price">${esc(p.pris)} DKK</span>
     </a>`;
 }
-// Produktoversigter: shop.html (alle styles undtagen bridal) og bridal.html
-// (hvide styles). Et produkt kommer på Bridal med "kollektion": "bridal" i produkter.json.
+// Produktoversigter: shop.html (alle styles, også bridal) og bridal.html (kun de
+// hvide styles). Et produkt kommer på Bridal med "kollektion": "bridal" i produkter.json.
 const isBridal = (p) => p.kollektion === 'bridal';
-const shopTpl = fs.readFileSync(path.join(SRC, 'shop.html'), 'utf8');
+  const shopTpl = fs.readFileSync(path.join(SRC, 'shop.html'), 'utf8');
+  // Farvefilter: én knap pr. farve blandt produkterne (kun hvis der er mere end én)
+  function colorFilter(list) {
+    const seen = new Map();
+    for (const p of list) for (const c of p.farver) if (!seen.has(c.navn)) seen.set(c.navn, c.hex);
+    if (seen.size < 2) return '';
+    const btns = [...seen].map(([name, hex]) =>
+      `    <button class="filter-btn" aria-pressed="false" data-filter="${esc(name)}"><span class="filter-dot" style="background:${esc(hex)}"></span>${esc(name)}</button>`);
+    return `  <div class="filter" role="group" aria-label="Filter by colour">
+    <span class="filter-label">Colour</span>
+    <button class="filter-btn" aria-pressed="true" data-filter="">All</button>
+${btns.join('\n')}
+  </div>`;
+  }
 function overview(file, title, list, bridal) {
   let html = shopTpl
     .replace('<h1 class="shop-title">Shop all</h1>', () => `<h1 class="shop-title">${esc(title)}</h1>`)
@@ -219,6 +232,7 @@ function overview(file, title, list, bridal) {
     .replace('<!--SHOPKORT-->', () => list.length
       ? list.map(shopCard).join('\n')
       : '    <p class="shop-empty">[Our bridal styles are coming soon.]</p>')
+    .replace('<!--FILTER-->', () => colorFilter(list))
     .replace('<!--MENU-->', () => menu)
     .replace('<!--FOOTER-->', () => footer);
   if (bridal) {
@@ -230,7 +244,7 @@ function overview(file, title, list, bridal) {
   }
   write(file, html);
 }
-overview('shop.html', 'Shop all', products.filter((p) => !isBridal(p)), false);
+overview('shop.html', 'Shop all', products, false);
 overview('bridal.html', 'Bridal', products.filter(isBridal), true);
 
 // Explore-undersider: én side pr. emne, bygget fra src/side.html

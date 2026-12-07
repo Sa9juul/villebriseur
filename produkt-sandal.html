@@ -181,6 +181,20 @@ img { display: block; }
 .page-images .img-placeholder { display: block; aspect-ratio: 4 / 5; background: #E9E7E2; }
 .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 24px; }
 .shop-card { display: flex; flex-direction: column; }
+.shop-card[hidden] { display: none; }
+/* Farvefilter */
+.filter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: -12px 0 36px;
+  font-family: var(--f-serif); font-size: 14px;
+}
+.filter-label { color: var(--muted); margin-right: 4px; }
+.filter-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; border: 0; background: none;
+  color: var(--ink); font: inherit; cursor: pointer;
+  text-decoration: underline 1px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s;
+}
+.filter-btn:hover, .filter-btn[aria-pressed="true"] { text-decoration-color: currentColor; }
+.filter-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
 .shop-card:hover { opacity: 1; }
 .shop-card-img { display: block; aspect-ratio: 4 / 5; background: #E9E7E2; overflow: hidden; margin-bottom: 18px; }
 /* To billeder oven på hinanden; ved hover toner det andet blødt frem */
@@ -491,7 +505,7 @@ img { display: block; }
     </a>
     <a href="produkt-palma-bridal.html" class="product-card">
       <img src="images/produkter/palma-bridal/01.jpg" alt="Palma 2 Strap Sandal in pearl leather, side view" loading="lazy" decoding="async">
-      <span class="meta"><span>Palma 2 Strap Sandal Bridal</span><span class="price">[PRICE] DKK</span></span>
+      <span class="meta"><span>Palma 2 Strap Sandal Bridal</span><span class="price">3,100 DKK</span></span>
     </a>
   </div>
 </section>
@@ -612,6 +626,26 @@ window.VBCart = (function () {
       });
     }, { passive: true });
   }
+
+// Farvefilter på produktoversigten
+const filter = document.querySelector('.filter');
+if (filter) {
+  const cards = document.querySelectorAll('.shop-card');
+  const count = document.querySelector('.shop-count');
+  filter.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const want = btn.dataset.filter;
+    filter.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let n = 0;
+    cards.forEach((card) => {
+      const show = !want || card.dataset.colors.split('|').includes(want);
+      card.hidden = !show;
+      if (show) n++;
+    });
+    if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
+  });
+}
 })();
 </script>
 <script>

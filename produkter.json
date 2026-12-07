@@ -67,7 +67,7 @@
     "kollektion": "bridal",
     "navn": "Palma 2 Strap Sandal Bridal",
     "type": "Ankle-strap sandal",
-    "pris": "[PRICE]",
+    "pris": "3,100",
     "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
     "korttekst": "Palma 2 Strap Sandal in pearl leather, side view",
     "billedtekster": [
@@ -80,7 +80,7 @@
     "kollektion": "bridal",
     "navn": "Villebriseur Pearl Mule",
     "type": "Pointed-toe band mule",
-    "pris": "[PRICE]",
+    "pris": "3,400",
     "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
     "korttekst": "Villebriseur Pearl Mule from above, behind and the side",
     "billedtekster": [
