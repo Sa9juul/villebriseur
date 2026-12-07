@@ -157,8 +157,13 @@ img { display: block; }
 .shop-card { display: flex; flex-direction: column; }
 .shop-card:hover { opacity: 1; }
 .shop-card-img { display: block; aspect-ratio: 4 / 5; background: #E9E7E2; overflow: hidden; margin-bottom: 18px; }
-.shop-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.shop-card:hover .shop-card-img img { transform: scale(1.03); }
+/* To billeder oven på hinanden; ved hover toner det andet blødt frem */
+.shop-card-track { position: relative; display: block; height: 100%; }
+.shop-card-track img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shop-card-track img + img { opacity: 0; transition: opacity .6s ease; }
+@media (hover: hover) {
+  .shop-card:hover .shop-card-track img + img { opacity: 1; }
+}
 .shop-card-label { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #9A7B55; margin-bottom: 8px; }
 .shop-card-name { font-family: var(--f-serif); font-weight: 500; font-size: 19px; line-height: 1.25; }
 .shop-card-type { font-size: 13px; margin-top: 2px; }

@@ -186,9 +186,13 @@ for (const p of products) {
 
 // Shop-side: alle produkter i et gitter
 function shopCard(p) {
-  const img = cardImageFor(p);
-  const pic = img
-    ? `<img src="${img.src}" alt="${esc(img.alt)}" loading="lazy">`
+  // Kortbilledet, og det første andet billede af produktet, som toner frem ved hover
+  const first = cardImageFor(p);
+  const second = imagesFor(p).find((im) => !first || im.src !== first.src);
+  const imgs = [first, second].filter(Boolean)
+    .map((im) => `<img src="${im.src}" alt="${esc(im.alt)}" loading="lazy">`).join('');
+  const pic = imgs
+    ? `<span class="shop-card-track${second ? ' has-second' : ''}">${imgs}</span>`
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
   return `    <a href="${pageFor(p)}" class="shop-card">
       <span class="shop-card-img">${pic}</span>
