@@ -59,11 +59,14 @@
   },
   {
     "id": "mule-moerkebrun",
-    "navn": "Mule, dark brown",
-    "type": "Low-heel mule with crossed straps",
+    "navn": "Villebriseur Sling-back",
+    "type": "Kitten-heel sling-back",
     "pris": "[PRICE]",
-    "farver": [{ "navn": "Dark brown", "hex": "#3B2A20" }],
+    "farver": [{ "navn": "Black", "hex": "#111111" }],
+    "korttekst": "Villebriseur Sling-back in black leather, side view",
     "billedtekster": [
+      "Villebriseur Sling-back in black leather, side view",
+      "Model in a black blazer wearing the Villebriseur Sling-back",
       "Dark brown mule with crossed straps and low heel, side view",
       "Dark brown mules with crossed straps, top view"
     ]
