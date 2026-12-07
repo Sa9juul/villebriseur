@@ -190,7 +190,7 @@ function shopCard(p) {
   const first = cardImageFor(p);
   const second = imagesFor(p).find((im) => !first || im.src !== first.src);
   const imgs = [first, second].filter(Boolean)
-    .map((im) => `<img src="${im.src}" alt="${esc(im.alt)}" loading="lazy">`).join('');
+    .map((im) => `<img src="${im.src}" alt="${esc(im.alt)}">`).join('');
   const pic = imgs
     ? `<span class="shop-card-track${second ? ' has-second' : ''}">${imgs}</span>`
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
