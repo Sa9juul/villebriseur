@@ -1,16 +1,19 @@
 [
   {
     "id": "sandal",
-    "navn": "Sandal",
+    "navn": "Palma 2 Strap Sandal",
     "type": "Ankle-strap sandal",
     "pris": "[PRICE]",
     "farver": [
       { "navn": "Black", "hex": "#111111" },
-      { "navn": "Dark brown", "hex": "#3B2A20" },
-      { "navn": "Sand", "hex": "#CDB79A" }
+      { "navn": "Espresso", "hex": "#3B2A20" },
+      { "navn": "Light cognac", "hex": "#B57A4A" }
     ],
-    "korttekst": "Sandal in black leather, side view",
+    "korttekst": "Palma 2 Strap Sandal in black leather, side view",
     "billedtekster": [
+      "Palma 2 Strap Sandal in black leather, side view",
+      "The Palma 2 Strap Sandal worn with a black blazer",
+      "Palma 2 Strap Sandal in black leather on a white background",
       "The sandals as a pair, front view",
       "The sandal worn with black jeans",
       "Model sitting on stone steps in Villebriseur sandals",
@@ -18,18 +21,22 @@
     ],
     "relaterede": [
       { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/05.jpg", "tekst": "Black mule with bow, side view" },
-      { "id": "mule-brun", "navn": "Mule, brown", "billede": "images/produkter/mule-brun/02.jpg", "tekst": "Brown mule with crossed straps, side view" },
+      { "id": "mule-brun", "navn": "Elle Boot", "billede": "images/produkter/mule-brun/01.jpg", "tekst": "Elle Boot in black leather, side view" },
       { "id": "mule-sort", "navn": "Mule with bow", "billede": "images/produkter/mule-sort/07.jpg", "tekst": "Close-up of a black mule with ruched vamp and bow" },
       { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/06.jpg", "tekst": "Black mule with ruched vamp and sculptural heel, side view" }
     ]
   },
   {
     "id": "mule-brun",
-    "navn": "Mule, brown",
-    "type": "Patent leather mule",
+    "navn": "Elle Boot",
+    "type": "Knee-high leather boot",
     "pris": "[PRICE]",
-    "farver": [{ "navn": "Brown", "hex": "#5C3A26" }],
+    "farver": [{ "navn": "Black", "hex": "#111111" }],
+    "korttekst": "Elle Boot in black leather, side view",
     "billedtekster": [
+      "Elle Boot in black leather, side view",
+      "The Elle Boot worn with a black blazer",
+      "The Elle Boot in motion",
       "Brown patent leather mule with crossed straps, top view",
       "Brown mule with crossed straps, side view"
     ]
