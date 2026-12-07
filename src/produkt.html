@@ -136,7 +136,9 @@
   });
 
   cta.addEventListener('click', () => {
-    if (!size || added) return;
+    // Uden valgt størrelse: vis størrelserne (knappen kan sidde fast i bunden på mobil)
+    if (!size) { document.querySelector('.sizes').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (added) return;
     added = true;
     window.VBCart.add();
     updateCta();

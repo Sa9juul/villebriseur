@@ -4,8 +4,8 @@
 //
 // Læser produkter.json, skabelonerne i src/ og billederne i images/, og skriver
 // index.html + én produktside pr. produkt (produkt-<id>.html) i denne mappe.
-// Alle stilarter, scripts og billeder bygges ind i hver side, så den kan åbnes
-// alene – også uden de andre filer ved siden af.
+// Stilark og scripts bygges ind i hver side. Billederne hentes fra images/,
+// så de kan caches og hentes efterhånden (lazy) – vigtigt på mobil.
 //
 // Produktbilleder: læg dem i images/produkter/<id>/. De vises i filnavnsorden
 // (01.jpg, 02.jpg, ...). Kortbilledet (forsiden og "relaterede produkter") er
@@ -59,7 +59,7 @@ function card(p, override) {
     : cardImageFor(p);
   const name = (override && override.navn) || p.navn;
   const pic = img
-    ? `<img src="${img.src}" alt="${esc(img.alt)}">`
+    ? `<img src="${img.src}" alt="${esc(img.alt)}" loading="lazy" decoding="async">`
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
   return `    <a href="${pageFor(p)}" class="product-card">
       ${pic}
@@ -127,17 +127,16 @@ ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n
   </nav>
 </dialog>`;
 
-// Indlejrer stilark, scripts fra src/ og alle lokale billeder i siden.
+// Indlejrer stilark og scripts fra src/ i siden. Billeder bliver liggende i images/.
 function inline(html) {
   html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}</style>`);
   html = html.replace(/<script src="([\w-]+\.js)"><\/script>/g, (m, file) =>
     `<script>\n${fs.readFileSync(path.join(SRC, file), 'utf8')}</script>`);
-  // src="images/..." og srcset="images/..." (til <picture>)
-  return html.replace(/(src|srcset)="(images\/[^"]+)"/g, (m, attr, rel) => {
-    const file = path.join(ROOT, rel);
-    const mime = MIME[path.extname(file).toLowerCase()];
-    return `${attr}="data:${mime};base64,${fs.readFileSync(file).toString('base64')}"`;
-  });
+  // Tjek at alle billeder findes, så en stavefejl ikke giver et tomt billede
+  for (const m of html.matchAll(/(?:src|srcset)="(images\/[^"]+)"/g)) {
+    if (!fs.existsSync(path.join(ROOT, m[1]))) throw new Error(`Mangler billede: ${m[1]}`);
+  }
+  return html;
 }
 
 function write(name, html) {
@@ -163,7 +162,7 @@ const productTpl = fs.readFileSync(path.join(SRC, 'produkt.html'), 'utf8');
 for (const p of products) {
   const imgs = imagesFor(p);
   if (!imgs.length) console.warn(`  ! Ingen billeder i images/produkter/${p.id}/`);
-  const gallery = imgs.map((im) => `    <img src="${im.src}" alt="${esc(im.alt)}">`).join('\n');
+  const gallery = imgs.map((im, i) => `    <img src="${im.src}" alt="${esc(im.alt)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`).join('\n');
   const colors = p.farver.map((c, i) =>
     `        <button class="swatch" data-color="${esc(c.navn)}" aria-pressed="${i === 0}" aria-label="${esc(c.navn)}"><span style="background:${esc(c.hex)}"></span></button>`
   ).join('\n');
