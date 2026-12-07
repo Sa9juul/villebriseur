@@ -117,7 +117,7 @@ const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
 ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
     <p class="menu-label">Explore</p>
     <a href="the-brand.html">The brand</a>
-    <a href="icons.html">Icons</a>
+    <a href="shop.html">Icons</a>
     <a href="bridal.html">Bridal</a>
     <p class="menu-label">Villebriseur</p>
     <a href="#">About Villebriseur</a>
@@ -208,18 +208,34 @@ function shopCard(p) {
       <span class="shop-card-price">${esc(p.pris)} DKK</span>
     </a>`;
 }
+// Produktoversigter: shop.html (alle styles undtagen bridal) og bridal.html
+// (hvide styles). Et produkt kommer på Bridal med "kollektion": "bridal" i produkter.json.
+const isBridal = (p) => p.kollektion === 'bridal';
 const shopTpl = fs.readFileSync(path.join(SRC, 'shop.html'), 'utf8');
-write('shop.html', shopTpl
-  .replace('{{ANTAL}}', () => String(products.length))
-  .replace('<!--SHOPKORT-->', () => products.map(shopCard).join('\n'))
-  .replace('<!--MENU-->', () => menu)
-  .replace('<!--FOOTER-->', () => footer));
+function overview(file, title, list, bridal) {
+  let html = shopTpl
+    .replace('<h1 class="shop-title">Shop all</h1>', () => `<h1 class="shop-title">${esc(title)}</h1>`)
+    .replace('{{ANTAL}} styles', () => list.length ? `${list.length} styles` : 'Coming soon')
+    .replace('<!--SHOPKORT-->', () => list.length
+      ? list.map(shopCard).join('\n')
+      : '    <p class="shop-empty">[Our bridal styles are coming soon.]</p>')
+    .replace('<!--MENU-->', () => menu)
+    .replace('<!--FOOTER-->', () => footer);
+  if (bridal) {
+    html = html
+      .replace(/<title>Shop – /, '<title>Bridal – ')
+      .replace('<a href="shop.html" aria-current="page">Shop</a>', '<a href="shop.html">Shop</a>')
+      .replace('class="nav-drop-btn" aria-haspopup="true"', 'class="nav-drop-btn" aria-haspopup="true" aria-current="page"')
+      .replace('<a href="bridal.html">Bridal</a>', '<a href="bridal.html" aria-current="page">Bridal</a>');
+  }
+  write(file, html);
+}
+overview('shop.html', 'Shop all', products.filter((p) => !isBridal(p)), false);
+overview('bridal.html', 'Bridal', products.filter(isBridal), true);
 
 // Explore-undersider: én side pr. emne, bygget fra src/side.html
 const explorePages = [
   { file: 'the-brand.html', title: 'The brand', text: '[The story behind Villebriseur.]' },
-  { file: 'icons.html', title: 'Icons', text: '[Our signature styles.]' },
-  { file: 'bridal.html', title: 'Bridal', text: '[Shoes for the wedding day.]' },
 ];
 const pageTpl = fs.readFileSync(path.join(SRC, 'side.html'), 'utf8');
 for (const pg of explorePages) {
