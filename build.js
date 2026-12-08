@@ -105,6 +105,7 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
         <a href="#">FAQ</a>
         <a href="#">Shipping</a>
         <a href="#">Returns</a>
+        <a href="partner.html">Partner login</a>
       </div>
     </details>
     <details class="footer-group">
@@ -145,6 +146,9 @@ ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n
     <a href="#">Packaging</a>
     <a href="#">Search</a>
     <a href="#">Contact</a>
+    <p class="menu-label">Account</p>
+    <a href="account.html">Sign in</a>
+    <a href="partner.html">Partner login</a>
   </nav>
 </dialog>`;
 
@@ -285,6 +289,82 @@ function overview(file, title, list, bridal) {
 }
 overview('shop.html', 'Shop all', products, false);
 overview('bridal.html', 'Bridal', products.filter(isBridal), true);
+
+// Konto-sider: Account (kunder, B2C) og Partner login (forhandlere, B2B), bygget
+// fra src/konto.html. Kun design indtil videre – login kobles på i Shopify senere.
+const field = (label, input) => `      <label class="auth-field"><span>${label}</span>${input}</label>`;
+const signIn = (heading) => `    <form class="auth-box" data-auth novalidate>
+      <h2 class="auth-heading">${heading}</h2>
+${field('Email', '<input type="email" name="email" autocomplete="email" required>')}
+${field('Password', '<input type="password" name="password" autocomplete="current-password" required>')}
+      <a class="auth-link" href="#">Forgot your password?</a>
+      <button class="cta" type="submit">Sign in</button>
+      <p class="auth-msg" role="status"></p>
+    </form>`;
+const kontoPages = [
+  {
+    file: 'account.html',
+    title: 'Account',
+    body: `  <div class="page-intro">
+    <h1 class="page-title">Account</h1>
+  </div>
+  <div class="auth-grid">
+${signIn('Sign in')}
+    <form class="auth-box" data-auth novalidate>
+      <h2 class="auth-heading">Create account</h2>
+      <p class="auth-text">Save your details, follow your orders and be the first to hear about new styles.</p>
+      <div class="auth-row">
+${field('First name', '<input type="text" name="first_name" autocomplete="given-name" required>')}
+${field('Last name', '<input type="text" name="last_name" autocomplete="family-name" required>')}
+      </div>
+${field('Email', '<input type="email" name="email" autocomplete="email" required>')}
+${field('Password', '<input type="password" name="password" autocomplete="new-password" required>')}
+      <button class="cta" type="submit">Create account</button>
+      <p class="auth-msg" role="status"></p>
+    </form>
+  </div>
+  <p class="auth-switch">Are you a retailer? <a href="partner.html">Partner login</a></p>`,
+  },
+  {
+    file: 'partner.html',
+    title: 'Partner login',
+    body: `  <div class="page-intro">
+    <h1 class="page-title">Partner login</h1>
+    <p class="page-text">For retailers and stockists of Villebriseur.</p>
+  </div>
+  <div class="auth-grid">
+${signIn('Partner sign in')}
+    <form class="auth-box" data-apply data-endpoint="${esc(NOTIFY_ENDPOINT)}" novalidate>
+      <h2 class="auth-heading">Become a partner</h2>
+      <p class="auth-text">Interested in carrying Villebriseur? Tell us about your store and we'll be in touch.</p>
+${field('Company *', '<input type="text" name="company" autocomplete="organization" required>')}
+${field('Contact person *', '<input type="text" name="name" autocomplete="name" required>')}
+      <div class="auth-row">
+${field('Email *', '<input type="email" name="email" autocomplete="email" required>')}
+${field('Phone', '<input type="tel" name="phone" autocomplete="tel">')}
+      </div>
+      <div class="auth-row">
+${field('Country *', '<input type="text" name="country" autocomplete="country-name" required>')}
+${field('Website or Instagram', '<input type="text" name="website">')}
+      </div>
+${field('Message', '<textarea name="message" rows="4"></textarea>')}
+      <button class="cta" type="submit">Send application</button>
+      <p class="auth-msg" role="status"></p>
+    </form>
+  </div>
+  <p class="auth-switch">Shopping for yourself? <a href="account.html">Customer login</a></p>`,
+  },
+];
+const kontoTpl = fs.readFileSync(path.join(SRC, 'konto.html'), 'utf8');
+for (const pg of kontoPages) {
+  let html = kontoTpl
+    .replace(/\{\{TITEL\}\}/g, () => esc(pg.title))
+    .replace('<!--INDHOLD-->', () => pg.body)
+    .replace('<!--MENU-->', () => menu)
+    .replace('<!--FOOTER-->', () => footer);
+  if (pg.file === 'account.html') html = html.replace('<a href="account.html" class="hide-mobile">', '<a href="account.html" class="hide-mobile" aria-current="page">');
+  write(pg.file, html);
+}
 
 // Explore-undersider: én side pr. emne, bygget fra src/side.html
 const explorePages = [
