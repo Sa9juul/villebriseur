@@ -46,6 +46,19 @@ function imagesFor(p) {
     }));
 }
 
+// Farver med egne billeder: en farve i produkter.json kan have "mappe" (en mappe i
+// images/produkter/) og "billedtekster". Første farve bruger produktets egen mappe.
+// Giver null, hvis ingen farve har sin egen mappe.
+function colorVariants(p) {
+  if (!p.farver.some((c) => c.mappe)) return null;
+  return p.farver.map((c, i) => ({
+    navn: c.navn,
+    imgs: c.mappe
+      ? imagesFor({ id: c.mappe, navn: `${p.navn}, ${c.navn}`, billedtekster: c.billedtekster })
+      : (i === 0 ? imagesFor(p) : []),
+  })).filter((v) => v.imgs.length);
+}
+
 function cardImageFor(p) {
   const dir = productDir(p);
   const kort = fs.existsSync(dir) && fs.readdirSync(dir).find((f) => isImage(f) && isCardFile(f));
@@ -163,7 +176,12 @@ const productTpl = fs.readFileSync(path.join(SRC, 'produkt.html'), 'utf8');
 for (const p of products) {
   const imgs = imagesFor(p);
   if (!imgs.length) console.warn(`  ! Ingen billeder i images/produkter/${p.id}/`);
-  const gallery = imgs.map((im, i) => `    <img src="${im.src}" alt="${esc(im.alt)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`).join('\n');
+  // Med farvevarianter får hvert billede data-color, og kun første farves billeder vises
+  const variants = colorVariants(p);
+  const galleryImgs = variants
+    ? variants.flatMap((v, vi) => v.imgs.map((im) => ({ ...im, color: v.navn, hide: vi > 0 })))
+    : imgs;
+  const gallery = galleryImgs.map((im, i) => `    <img src="${im.src}" alt="${esc(im.alt)}"${im.color ? ` data-color="${esc(im.color)}"` : ''}${im.hide ? ' hidden' : ''}${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`).join('\n');
   const colors = p.farver.map((c, i) =>
     `        <button class="swatch" data-color="${esc(c.navn)}" aria-pressed="${i === 0}" aria-label="${esc(c.navn)}"><span style="background:${esc(c.hex)}"></span></button>`
   ).join('\n');
@@ -200,7 +218,12 @@ function shopCard(p) {
   const pic = imgs
     ? `<span class="shop-card-track${second ? ' has-second' : ''}">${imgs}</span>`
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
-  return `    <a href="${pageFor(p)}" class="shop-card" data-colors="${esc(p.farver.map((c) => c.navn).join('|'))}">
+  // Farver med egne billeder: kortet skifter billeder, når man filtrerer på farven
+  const variants = colorVariants(p);
+  const vData = variants
+    ? ` data-variants="${esc(JSON.stringify(Object.fromEntries(variants.slice(1).map((v) => [v.navn, v.imgs.slice(0, 2).map((im) => im.src)]))))}"`
+    : '';
+  return `    <a href="${pageFor(p)}" class="shop-card" data-colors="${esc(p.farver.map((c) => c.navn).join('|'))}"${vData}>
       <span class="shop-card-img">${pic}</span>
       <span class="shop-card-label">New arrival</span>
       <span class="shop-card-name">${esc(p.navn)}</span>

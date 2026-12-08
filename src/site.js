@@ -42,6 +42,18 @@ if (filter) {
       const show = !want || card.dataset.colors.split('|').includes(want);
       card.hidden = !show;
       if (show) n++;
+      // Kort med billeder pr. farve: vis den valgte farves billeder og link til den
+      if (card.dataset.variants) {
+        const imgs = card.querySelectorAll('.shop-card-track img');
+        if (!card.dataset.base) {
+          card.dataset.base = JSON.stringify([...imgs].map((img) => img.getAttribute('src')));
+          card.dataset.href = card.getAttribute('href');
+        }
+        const own = want && JSON.parse(card.dataset.variants)[want];
+        const srcs = own || JSON.parse(card.dataset.base);
+        imgs.forEach((img, i) => { if (srcs[i]) img.src = srcs[i]; });
+        card.href = own ? `${card.dataset.href}?color=${encodeURIComponent(want)}` : card.dataset.href;
+      }
     });
     if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
     const current = filter.querySelector('.filter-current');

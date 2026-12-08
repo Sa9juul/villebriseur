@@ -272,6 +272,7 @@ img { display: block; }
 .gallery { display: flex; flex-direction: column; gap: 16px; }
 .gallery-count { display: none; }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #E9E7E2; }
+.gallery img[hidden] { display: none; }
 .img-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; background: #EEEAE6; }
 
 .buybox {
@@ -439,7 +440,7 @@ img { display: block; }
     <img src="images/produkter/mule-sort/02.jpg" alt="Model in an oversized black blazer wearing the Villebriseur Icon Classic" loading="lazy" decoding="async">
     <img src="images/produkter/mule-sort/03.jpg" alt="Villebriseur Icon Classic in black leather, three-quarter view" loading="lazy" decoding="async">
     </div>
-    <p class="gallery-count caps" aria-hidden="true"><span data-gallery-index>1</span> / 3</p>
+    <p class="gallery-count caps" aria-hidden="true"><span data-gallery-index>1</span> / <span data-gallery-total>3</span></p>
   </div>
 
   <div class="buybox">
@@ -568,7 +569,6 @@ img { display: block; }
     <a href="produkt-mule-sort.html">Villebriseur Icon Classic</a>
     <a href="produkt-mule-moerkebrun.html">Villebriseur Sling-back</a>
     <a href="produkt-icon-pointed.html">Villebriseur Icon Pointed Toe</a>
-    <a href="produkt-icon-pointed-espresso.html">Villebriseur Icon Pointed Toe</a>
     <a href="produkt-palma-bridal.html">Palma 2 Strap Sandal Bridal</a>
     <a href="produkt-pearl-mule.html">Villebriseur Pearl Mule</a>
     <p class="menu-label">Explore</p>
@@ -648,6 +648,18 @@ if (filter) {
       const show = !want || card.dataset.colors.split('|').includes(want);
       card.hidden = !show;
       if (show) n++;
+      // Kort med billeder pr. farve: vis den valgte farves billeder og link til den
+      if (card.dataset.variants) {
+        const imgs = card.querySelectorAll('.shop-card-track img');
+        if (!card.dataset.base) {
+          card.dataset.base = JSON.stringify([...imgs].map((img) => img.getAttribute('src')));
+          card.dataset.href = card.getAttribute('href');
+        }
+        const own = want && JSON.parse(card.dataset.variants)[want];
+        const srcs = own || JSON.parse(card.dataset.base);
+        imgs.forEach((img, i) => { if (srcs[i]) img.src = srcs[i]; });
+        card.href = own ? `${card.dataset.href}?color=${encodeURIComponent(want)}` : card.dataset.href;
+      }
     });
     if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
     const current = filter.querySelector('.filter-current');
@@ -670,13 +682,41 @@ if (filter) {
     cta.textContent = added ? 'Added' : (size ? 'Add to cart' : 'Select size');
   }
 
-  document.querySelectorAll('.swatch').forEach((btn) => {
+  // Farver med egne billeder: vis kun billederne for den valgte farve
+  const gallery = document.querySelector('.gallery');
+  const colorImgs = gallery ? gallery.querySelectorAll('img[data-color]') : [];
+  function showColor(color) {
+    if (!colorImgs.length) return;
+    let n = 0;
+    colorImgs.forEach((img) => {
+      const show = img.dataset.color === color;
+      img.hidden = !show;
+      if (show) { n++; img.loading = 'eager'; }
+    });
+    if (!n) return;
+    const total = document.querySelector('[data-gallery-total]');
+    const index = document.querySelector('[data-gallery-index]');
+    if (total) total.textContent = String(n);
+    if (index) index.textContent = '1';
+    gallery.scrollLeft = 0;
+  }
+
+  const swatches = document.querySelectorAll('.swatch');
+  function pickColor(btn) {
+    swatches.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    colorName.textContent = btn.dataset.color;
+    showColor(btn.dataset.color);
+  }
+  swatches.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      colorName.textContent = btn.dataset.color;
+      pickColor(btn);
       added = false; updateCta();
     });
   });
+  // Link med ?color=Espresso (fra shoppens farvefilter) åbner den farve
+  const wanted = new URLSearchParams(location.search).get('color');
+  const start = wanted && [...swatches].find((b) => b.dataset.color === wanted);
+  if (start) pickColor(start);
 
   document.querySelectorAll('.size').forEach((btn) => {
     btn.addEventListener('click', () => {

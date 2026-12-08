@@ -272,6 +272,7 @@ img { display: block; }
 .gallery { display: flex; flex-direction: column; gap: 16px; }
 .gallery-count { display: none; }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #E9E7E2; }
+.gallery img[hidden] { display: none; }
 .img-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; background: #EEEAE6; }
 
 .buybox {
@@ -503,7 +504,6 @@ img { display: block; }
     <a href="produkt-mule-sort.html">Villebriseur Icon Classic</a>
     <a href="produkt-mule-moerkebrun.html">Villebriseur Sling-back</a>
     <a href="produkt-icon-pointed.html">Villebriseur Icon Pointed Toe</a>
-    <a href="produkt-icon-pointed-espresso.html">Villebriseur Icon Pointed Toe</a>
     <a href="produkt-palma-bridal.html">Palma 2 Strap Sandal Bridal</a>
     <a href="produkt-pearl-mule.html">Villebriseur Pearl Mule</a>
     <p class="menu-label">Explore</p>
@@ -583,6 +583,18 @@ if (filter) {
       const show = !want || card.dataset.colors.split('|').includes(want);
       card.hidden = !show;
       if (show) n++;
+      // Kort med billeder pr. farve: vis den valgte farves billeder og link til den
+      if (card.dataset.variants) {
+        const imgs = card.querySelectorAll('.shop-card-track img');
+        if (!card.dataset.base) {
+          card.dataset.base = JSON.stringify([...imgs].map((img) => img.getAttribute('src')));
+          card.dataset.href = card.getAttribute('href');
+        }
+        const own = want && JSON.parse(card.dataset.variants)[want];
+        const srcs = own || JSON.parse(card.dataset.base);
+        imgs.forEach((img, i) => { if (srcs[i]) img.src = srcs[i]; });
+        card.href = own ? `${card.dataset.href}?color=${encodeURIComponent(want)}` : card.dataset.href;
+      }
     });
     if (count) count.textContent = `${n} style${n === 1 ? '' : 's'}`;
     const current = filter.querySelector('.filter-current');

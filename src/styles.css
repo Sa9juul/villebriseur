@@ -262,6 +262,7 @@ img { display: block; }
 .gallery { display: flex; flex-direction: column; gap: 16px; }
 .gallery-count { display: none; }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #E9E7E2; }
+.gallery img[hidden] { display: none; }
 .img-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; background: #EEEAE6; }
 
 .buybox {
