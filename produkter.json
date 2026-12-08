@@ -4,6 +4,7 @@
     "navn": "Palma 2 Strap Sandal",
     "type": "Ankle-strap sandal",
     "pris": "2,900",
+    "udsolgt": "all",
     "farver": [
       { "navn": "Black", "hex": "#111111" },
       { "navn": "Espresso", "hex": "#3B2A20" },
@@ -25,6 +26,7 @@
     "navn": "Elle Boot",
     "type": "Knee-high leather boot",
     "pris": "3,600",
+    "udsolgt": "all",
     "farver": [{ "navn": "Black", "hex": "#111111" }],
     "korttekst": "Elle Boot in black leather, side view",
     "billedtekster": [
@@ -40,6 +42,7 @@
   "navn": "Villebriseur Icon Classic",
   "type": "Pointed-toe leather pump",
   "pris": "2,700",
+  "udsolgt": "all",
   "farver": [{ "navn": "Black", "hex": "#111111" }],
   "korttekst": "Villebriseur Icon Classic in black leather, side view",
   "billedtekster": [
@@ -53,6 +56,7 @@
     "navn": "Villebriseur Sling-back",
     "type": "Kitten-heel sling-back",
     "pris": "2,600",
+    "udsolgt": "all",
     "farver": [{ "navn": "Black", "hex": "#111111" }],
     "korttekst": "Villebriseur Sling-back in black leather, side view",
     "billedtekster": [
@@ -67,6 +71,7 @@
     "navn": "Villebriseur Icon Pointed Toe",
     "type": "Ankle-strap pointed-toe pump",
     "pris": "2,700",
+    "udsolgt": "all",
     "farver": [
       { "navn": "Black", "hex": "#111111" },
       {
@@ -93,6 +98,7 @@
     "navn": "Palma 2 Strap Sandal Bridal",
     "type": "Ankle-strap sandal",
     "pris": "3,100",
+    "udsolgt": "all",
     "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
     "korttekst": "Palma 2 Strap Sandal in pearl leather, side view",
     "billedtekster": [
@@ -106,6 +112,7 @@
     "navn": "Villebriseur Pearl Mule",
     "type": "Pointed-toe band mule",
     "pris": "3,400",
+    "udsolgt": "all",
     "farver": [{ "navn": "Pearl", "hex": "#EDE6D6" }],
     "korttekst": "Villebriseur Pearl Mule from above, behind and the side",
     "billedtekster": [

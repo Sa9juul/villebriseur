@@ -16,12 +16,12 @@
 // produkter.json have "relaterede": [{ "id": "...", "billede": "images/..." }]
 // for at vælge præcis hvilke kort (og hvilke billeder) der vises.
 //
-// Udsolgte størrelser: "udsolgt": ["36", "42"] på produktet (gælder alle farver),
+// Udsolgte størrelser: "udsolgt": ["36", "42"] eller "all" på produktet (alle farver),
 // eller på en farve i "farver" (gælder kun den farve). De vises overstreget, og
 // kunden kan skrive sin e-mail for at få besked, når størrelsen er tilbage.
 // Tilmeldingerne sendes til NOTIFY_ENDPOINT (fx en Formspree-formular). Uden
 // endpoint står størrelsen bare som udsolgt, uden formular.
-const NOTIFY_ENDPOINT = '';
+const NOTIFY_ENDPOINT = 'https://formspree.io/f/meakobpn';
 
 const fs = require('fs');
 const path = require('path');
@@ -193,7 +193,9 @@ for (const p of products) {
     `        <button class="swatch" data-color="${esc(c.navn)}" aria-pressed="${i === 0}" aria-label="${esc(c.navn)}"><span style="background:${esc(c.hex)}"></span></button>`
   ).join('\n');
   // Udsolgte størrelser pr. farve
-  const soldOut = Object.fromEntries(p.farver.map((c) => [c.navn, (c.udsolgt || p.udsolgt || []).map(String)]));
+  const SIZES = ['36', '37', '38', '39', '40', '41', '42'];
+  const sizeList = (v) => (v === 'all' ? SIZES : (v || []).map(String));
+  const soldOut = Object.fromEntries(p.farver.map((c) => [c.navn, sizeList(c.udsolgt || p.udsolgt)]));
   const byId = Object.fromEntries(products.map((o) => [o.id, o]));
   const related = (p.relaterede
     ? p.relaterede.map((r) => {
