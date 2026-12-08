@@ -122,7 +122,8 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
       <button type="submit">Subscribe</button>
     </div>
   </form>
-  <div class="footer-currency"><a href="partner.html" class="footer-partner">Partner login</a><span>DKK</span></div>`;
+  <span class="footer-currency">DKK</span>
+  <a href="partner.html" class="footer-partner">Partner login</a>`;
 
 // Menuen (åbnes fra header-knappen) – samme på alle sider
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">

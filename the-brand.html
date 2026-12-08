@@ -246,7 +246,7 @@ img { display: block; }
 .site-footer {
   padding: 28px var(--gutter) 40px; display: grid; align-items: start; column-gap: 40px;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: "logo groups news" ". . currency";
+  grid-template-areas: "logo groups news" ". . currency" "partner partner partner";
   color: var(--ink);
 }
 .footer-heading, .footer-group summary, .footer-currency {
@@ -277,13 +277,18 @@ img { display: block; }
   height: 40px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
   font-family: var(--f-serif); font-size: 14px;
 }
-.footer-currency { grid-area: currency; justify-self: end; margin-top: 28px; display: flex; align-items: center; gap: 32px; }
-.footer-partner { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.footer-currency { grid-area: currency; justify-self: end; margin-top: 28px; }
+/* Partner login: centreret nederst i footeren */
+.footer-partner {
+  grid-area: partner; justify-self: center; margin-top: 40px; padding: 10px 0;
+  font-family: var(--f-serif); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
 /* Mellemstore skærme: logo og links til venstre, nyhedsbrev til højre */
 @media (min-width: 721px) and (max-width: 1100px) {
   .site-footer {
     grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
-    grid-template-areas: "logo news" "groups news" ". currency";
+    grid-template-areas: "logo news" "groups news" ". currency" "partner partner";
   }
   .footer-groups { margin-top: 28px; gap: 40px; }
 }
@@ -422,7 +427,7 @@ img { display: block; }
   .shop-card-type, .shop-card-price { font-size: 12px; }
   .site-footer {
     padding-top: 56px; grid-template-columns: 1fr;
-    grid-template-areas: "news" "logo" "groups" "currency";
+    grid-template-areas: "news" "logo" "groups" "currency" "partner";
   }
   .newsletter { justify-self: start; max-width: none; }
   .footer-logo { margin-top: 28px; }
@@ -529,7 +534,8 @@ img { display: block; }
       <button type="submit">Subscribe</button>
     </div>
   </form>
-  <div class="footer-currency"><a href="partner.html" class="footer-partner">Partner login</a><span>DKK</span></div>
+  <span class="footer-currency">DKK</span>
+  <a href="partner.html" class="footer-partner">Partner login</a>
 </footer>
 
 <dialog class="menu" id="site-menu" aria-label="Menu">
