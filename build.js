@@ -15,6 +15,13 @@
 // Relaterede produkter: som standard de andre produkter. Et produkt kan i
 // produkter.json have "relaterede": [{ "id": "...", "billede": "images/..." }]
 // for at vælge præcis hvilke kort (og hvilke billeder) der vises.
+//
+// Udsolgte størrelser: "udsolgt": ["36", "42"] på produktet (gælder alle farver),
+// eller på en farve i "farver" (gælder kun den farve). De vises overstreget, og
+// kunden kan skrive sin e-mail for at få besked, når størrelsen er tilbage.
+// Tilmeldingerne sendes til NOTIFY_ENDPOINT (fx en Formspree-formular). Uden
+// endpoint står størrelsen bare som udsolgt, uden formular.
+const NOTIFY_ENDPOINT = '';
 
 const fs = require('fs');
 const path = require('path');
@@ -185,6 +192,8 @@ for (const p of products) {
   const colors = p.farver.map((c, i) =>
     `        <button class="swatch" data-color="${esc(c.navn)}" aria-pressed="${i === 0}" aria-label="${esc(c.navn)}"><span style="background:${esc(c.hex)}"></span></button>`
   ).join('\n');
+  // Udsolgte størrelser pr. farve
+  const soldOut = Object.fromEntries(p.farver.map((c) => [c.navn, (c.udsolgt || p.udsolgt || []).map(String)]));
   const byId = Object.fromEntries(products.map((o) => [o.id, o]));
   const related = (p.relaterede
     ? p.relaterede.map((r) => {
@@ -203,6 +212,8 @@ for (const p of products) {
     .replace('<!--GALLERI-->', () => gallery)
     .replace('{{ANTAL_BILLEDER}}', () => String(imgs.length))
     .replace('<!--FARVER-->', () => colors)
+    .replace('{{UDSOLGT}}', () => esc(JSON.stringify(soldOut)))
+    .replace('{{NOTIFY_ENDPOINT}}', () => esc(NOTIFY_ENDPOINT))
     .replace('<!--RELATEREDE-->', () => related)
     .replace('<!--MENU-->', () => menu)
     .replace('<!--FOOTER-->', () => footer));

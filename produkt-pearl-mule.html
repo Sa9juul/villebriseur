@@ -305,6 +305,27 @@ img { display: block; }
 }
 .size:hover { border-color: var(--line); }
 .size[aria-pressed="true"] { border-color: var(--ink); }
+.size.is-soldout { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* Notify when available */
+.notify { margin-top: 4px; }
+.notify[hidden] { display: none; }
+.notify-text { font-size: 13px; color: var(--muted); }
+.notify-row { display: flex; align-items: center; margin-top: 8px; border-bottom: 1px solid var(--line); }
+.notify:focus-within .notify-row { border-bottom-color: var(--ink); }
+.notify input {
+  flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; padding: 0;
+  font-family: var(--f-serif); font-size: 14px; color: var(--ink);
+}
+.notify input::placeholder { color: var(--muted); }
+.notify input:focus { outline: none; }
+.notify button {
+  height: 40px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
+  font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+}
+.notify-msg { margin-top: 8px; font-size: 13px; }
+.notify-msg:empty { display: none; }
+.notify.is-done .notify-row, .notify.is-done .notify-text { display: none; }
 
 .buy { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
 .cta {
@@ -396,7 +417,7 @@ img { display: block; }
 .accordion-item button { padding: 14px 0; }
 .footer-group-links a { padding: 9px 0; }
 /* 16px i feltet, så iPhone ikke zoomer ind når man skriver */
-.newsletter input { font-size: 16px; height: 44px; }
+.newsletter input, .notify input { font-size: 16px; height: 44px; }
 /* Køb-knappen følger med i bunden, mens man ser produktet */
 .buy {
   position: sticky; bottom: 0; z-index: 3;
@@ -460,7 +481,7 @@ img { display: block; }
         <span id="size-label" class="sr-only">Size</span>
         <a href="#">Size guide</a>
       </div>
-      <div class="sizes" role="group" aria-labelledby="size-label">
+      <div class="sizes" role="group" aria-labelledby="size-label" data-soldout="{&quot;Pearl&quot;:[]}">
         <button class="size" aria-pressed="false">36</button>
         <button class="size" aria-pressed="false">37</button>
         <button class="size" aria-pressed="false">38</button>
@@ -469,6 +490,15 @@ img { display: block; }
         <button class="size" aria-pressed="false">41</button>
         <button class="size" aria-pressed="false">42</button>
       </div>
+      <form class="notify" id="notify" data-endpoint="" novalidate hidden>
+        <p class="notify-text" id="notify-text">This size is sold out. Leave your email and we'll let you know when it's back.</p>
+        <div class="notify-row">
+          <label for="notify-email" class="sr-only">Email</label>
+          <input id="notify-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
+          <button type="submit">Notify me</button>
+        </div>
+        <p class="notify-msg" id="notify-msg" role="status"></p>
+      </form>
     </div>
 
     <div class="buy">
@@ -677,9 +707,80 @@ if (filter) {
   const cta = document.getElementById('cta');
   const colorName = document.getElementById('color-name');
 
-  function updateCta() {
-    cta.textContent = added ? 'Added' : (size ? 'Add to cart' : 'Select size');
+  // Udsolgte størrelser og "Notify when available"
+  const sizesEl = document.querySelector('.sizes');
+  const soldOutMap = JSON.parse(sizesEl.dataset.soldout || '{}');
+  const notify = document.getElementById('notify');
+  const notifyEmail = document.getElementById('notify-email');
+  const notifyMsg = document.getElementById('notify-msg');
+  const endpoint = notify.dataset.endpoint;
+  // Lokalt (forhåndsvisning) vises formularen også uden endpoint, men intet sendes
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  const canNotify = Boolean(endpoint) || isLocal;
+  let color = colorName.textContent;
+
+  const isSoldOut = (s) => (soldOutMap[color] || []).includes(s);
+
+  function markSoldOut() {
+    document.querySelectorAll('.size').forEach((b) => {
+      const out = isSoldOut(b.textContent);
+      b.classList.toggle('is-soldout', out);
+      b.setAttribute('aria-label', out ? `${b.textContent}, sold out` : b.textContent);
+    });
   }
+
+  function updateNotify() {
+    const show = Boolean(size && isSoldOut(size) && canNotify);
+    if (show && notify.hidden) { notifyMsg.textContent = ''; notify.classList.remove('is-done'); }
+    notify.hidden = !show;
+    if (show) {
+      document.getElementById('notify-text').textContent =
+        `Size ${size} in ${color} is sold out. Leave your email and we'll let you know when it's back.`;
+    }
+  }
+
+  function updateCta() {
+    if (size && isSoldOut(size)) {
+      cta.textContent = canNotify ? 'Notify me when available' : 'Sold out';
+      cta.disabled = !canNotify;
+    } else {
+      cta.disabled = false;
+      cta.textContent = added ? 'Added' : (size ? 'Add to cart' : 'Select size');
+    }
+    updateNotify();
+  }
+
+  notify.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = notifyEmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      notifyMsg.textContent = 'Please enter a valid email address.';
+      notifyEmail.focus();
+      return;
+    }
+    const data = { email, product: document.querySelector('.buybox-name').textContent, color, size, page: location.href.split('?')[0] };
+    const btn = notify.querySelector('button');
+    btn.disabled = true;
+    try {
+      if (endpoint) {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(res.status);
+      }
+      notify.classList.add('is-done');
+      notifyMsg.textContent = endpoint
+        ? `Thank you. We'll email you when size ${size} is back.`
+        : `Thank you. We'll email you when size ${size} is back. (Preview: nothing was sent.)`;
+      notifyEmail.value = '';
+    } catch (err) {
+      notifyMsg.textContent = 'Something went wrong. Please try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   // Farver med egne billeder: vis kun billederne for den valgte farve
   const gallery = document.querySelector('.gallery');
@@ -704,7 +805,10 @@ if (filter) {
   function pickColor(btn) {
     swatches.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     colorName.textContent = btn.dataset.color;
+    color = btn.dataset.color;
     showColor(btn.dataset.color);
+    markSoldOut();
+    updateCta();
   }
   swatches.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -716,6 +820,7 @@ if (filter) {
   const wanted = new URLSearchParams(location.search).get('color');
   const start = wanted && [...swatches].find((b) => b.dataset.color === wanted);
   if (start) pickColor(start);
+  markSoldOut();
 
   document.querySelectorAll('.size').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -728,6 +833,12 @@ if (filter) {
   cta.addEventListener('click', () => {
     // Uden valgt størrelse: vis størrelserne (knappen kan sidde fast i bunden på mobil)
     if (!size) { document.querySelector('.sizes').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    // Udsolgt størrelse: gå til e-mailfeltet
+    if (isSoldOut(size)) {
+      notify.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      notifyEmail.focus({ preventScroll: true });
+      return;
+    }
     if (added) return;
     added = true;
     window.VBCart.add();

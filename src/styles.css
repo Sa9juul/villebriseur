@@ -295,6 +295,27 @@ img { display: block; }
 }
 .size:hover { border-color: var(--line); }
 .size[aria-pressed="true"] { border-color: var(--ink); }
+.size.is-soldout { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* Notify when available */
+.notify { margin-top: 4px; }
+.notify[hidden] { display: none; }
+.notify-text { font-size: 13px; color: var(--muted); }
+.notify-row { display: flex; align-items: center; margin-top: 8px; border-bottom: 1px solid var(--line); }
+.notify:focus-within .notify-row { border-bottom-color: var(--ink); }
+.notify input {
+  flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; padding: 0;
+  font-family: var(--f-serif); font-size: 14px; color: var(--ink);
+}
+.notify input::placeholder { color: var(--muted); }
+.notify input:focus { outline: none; }
+.notify button {
+  height: 40px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
+  font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+}
+.notify-msg { margin-top: 8px; font-size: 13px; }
+.notify-msg:empty { display: none; }
+.notify.is-done .notify-row, .notify.is-done .notify-text { display: none; }
 
 .buy { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
 .cta {
@@ -386,7 +407,7 @@ img { display: block; }
 .accordion-item button { padding: 14px 0; }
 .footer-group-links a { padding: 9px 0; }
 /* 16px i feltet, så iPhone ikke zoomer ind når man skriver */
-.newsletter input { font-size: 16px; height: 44px; }
+.newsletter input, .notify input { font-size: 16px; height: 44px; }
 /* Køb-knappen følger med i bunden, mens man ser produktet */
 .buy {
   position: sticky; bottom: 0; z-index: 3;
