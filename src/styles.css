@@ -301,18 +301,21 @@ img { display: block; }
 .notify { margin-top: 4px; }
 .notify[hidden] { display: none; }
 .notify-text { font-size: 13px; color: var(--muted); }
-.notify-row { display: flex; align-items: center; margin-top: 8px; border-bottom: 1px solid var(--line); }
-.notify:focus-within .notify-row { border-bottom-color: var(--ink); }
+.buy[hidden] { display: none; }
+.notify-row { display: flex; align-items: stretch; margin-top: 12px; border: 1px solid var(--ink); }
 .notify input {
-  flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; padding: 0;
+  flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; padding: 0 14px;
   font-family: var(--f-serif); font-size: 14px; color: var(--ink);
 }
 .notify input::placeholder { color: var(--muted); }
 .notify input:focus { outline: none; }
 .notify button {
-  height: 40px; padding: 0 0 0 16px; background: none; border: 0; color: var(--ink); cursor: pointer;
-  font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  flex: none; padding: 0 22px; background: var(--ink); border: 0; color: var(--paper); cursor: pointer;
+  font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap;
+  transition: opacity .2s;
 }
+.notify button:hover { opacity: .85; }
+.notify button:disabled { opacity: .5; cursor: default; }
 .notify-msg { margin-top: 8px; font-size: 13px; }
 .notify-msg:empty { display: none; }
 .notify.is-done .notify-row, .notify.is-done .notify-text { display: none; }

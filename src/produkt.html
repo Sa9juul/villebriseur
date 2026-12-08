@@ -75,7 +75,7 @@
         <div class="notify-row">
           <label for="notify-email" class="sr-only">Email</label>
           <input id="notify-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
-          <button type="submit">Notify me</button>
+          <button type="submit">I want this</button>
         </div>
         <p class="notify-msg" id="notify-msg" role="status"></p>
       </form>
@@ -157,9 +157,12 @@
   }
 
   function updateCta() {
+    // Udsolgt størrelse: købeknappen skjules, og e-mailformularen tager over
+    const buy = cta.closest('.buy');
+    buy.hidden = Boolean(size && isSoldOut(size) && canNotify);
     if (size && isSoldOut(size)) {
-      cta.textContent = canNotify ? 'Notify me when available' : 'Sold out';
-      cta.disabled = !canNotify;
+      cta.textContent = 'Sold out';
+      cta.disabled = true;
     } else {
       cta.disabled = false;
       cta.textContent = added ? 'Added' : (size ? 'Add to cart' : 'Select size');
