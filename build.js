@@ -105,7 +105,6 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
         <a href="#">FAQ</a>
         <a href="#">Shipping</a>
         <a href="#">Returns</a>
-        <a href="partner.html">Partner login</a>
       </div>
     </details>
     <details class="footer-group">
@@ -123,7 +122,7 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
       <button type="submit">Subscribe</button>
     </div>
   </form>
-  <span class="footer-currency">DKK</span>`;
+  <div class="footer-currency"><a href="partner.html" class="footer-partner">Partner login</a><span>DKK</span></div>`;
 
 // Menuen (åbnes fra header-knappen) – samme på alle sider
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
