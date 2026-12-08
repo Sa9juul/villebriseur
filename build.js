@@ -139,7 +139,7 @@ const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
 ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
     <p class="menu-label">Explore</p>
     <a href="the-brand.html">The brand</a>
-    <a href="shop.html">Icons</a>
+    <a href="icons.html">Icons</a>
     <a href="bridal.html">Bridal</a>
     <p class="menu-label">Villebriseur</p>
     <a href="#">About Villebriseur</a>
@@ -268,7 +268,8 @@ ${btns.join('\n')}
     </div>
   </details>`;
   }
-function overview(file, title, list, bridal) {
+// section: 'bridal' eller 'icons' markerer Explore og undersiden i menuen
+function overview(file, title, list, section) {
   let html = shopTpl
     .replace('<h1 class="shop-title">Shop all</h1>', () => `<h1 class="shop-title">${esc(title)}</h1>`)
     .replace('{{ANTAL}} styles', () => list.length ? `${list.length} style${list.length === 1 ? '' : 's'}` : 'Coming soon')
@@ -278,17 +279,19 @@ function overview(file, title, list, bridal) {
     .replace('<!--FILTER-->', () => colorFilter(list))
     .replace('<!--MENU-->', () => menu)
     .replace('<!--FOOTER-->', () => footer);
-  if (bridal) {
+  if (section) {
     html = html
-      .replace(/<title>Shop – /, '<title>Bridal – ')
+      .replace(/<title>Shop – /, () => `<title>${esc(title)} – `)
       .replace('<a href="shop.html" aria-current="page">Shop</a>', '<a href="shop.html">Shop</a>')
       .replace('class="nav-drop-btn" aria-haspopup="true"', 'class="nav-drop-btn" aria-haspopup="true" aria-current="page"')
-      .replace('<a href="bridal.html">Bridal</a>', '<a href="bridal.html" aria-current="page">Bridal</a>');
+      .replace(`<a href="${file}">`, `<a href="${file}" aria-current="page">`);
   }
   write(file, html);
 }
-overview('shop.html', 'Shop all', products, false);
-overview('bridal.html', 'Bridal', products.filter(isBridal), true);
+// Shop all: alle styles. Icons: alle undtagen bridal. Bridal: kun bridal.
+overview('shop.html', 'Shop all', products, null);
+overview('icons.html', 'Icons', products.filter((p) => !isBridal(p)), 'icons');
+overview('bridal.html', 'Bridal', products.filter(isBridal), 'bridal');
 
 // Konto-sider: Account (kunder, B2C) og Partner login (forhandlere, B2B), bygget
 // fra src/konto.html. Kun design indtil videre – login kobles på i Shopify senere.
