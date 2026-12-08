@@ -63,6 +63,32 @@
     ]
   },
   {
+    "id": "icon-pointed",
+    "navn": "Villebriseur Icon Pointed Toe",
+    "type": "Ankle-strap pointed-toe pump",
+    "pris": "2,700",
+    "farver": [{ "navn": "Black", "hex": "#111111" }],
+    "korttekst": "Villebriseur Icon Pointed Toe in black leather, side view",
+    "billedtekster": [
+      "Villebriseur Icon Pointed Toe in black leather, side view",
+      "Model in an oversized black blazer wearing the Villebriseur Icon Pointed Toe",
+      "Model in an ivory suit wearing the Villebriseur Icon Pointed Toe"
+    ]
+  },
+  {
+    "id": "icon-pointed-espresso",
+    "navn": "Villebriseur Icon Pointed Toe",
+    "type": "Ankle-strap pointed-toe pump",
+    "pris": "2,700",
+    "farver": [{ "navn": "Espresso", "hex": "#4A2C22" }],
+    "korttekst": "Villebriseur Icon Pointed Toe in espresso leather, side view",
+    "billedtekster": [
+      "Villebriseur Icon Pointed Toe in espresso leather, side view",
+      "Model in an ivory suit wearing the Villebriseur Icon Pointed Toe in espresso",
+      "Villebriseur Icon Pointed Toe in espresso leather, three-quarter view"
+    ]
+  },
+  {
     "id": "palma-bridal",
     "kollektion": "bridal",
     "navn": "Palma 2 Strap Sandal Bridal",
