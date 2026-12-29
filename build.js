@@ -94,7 +94,6 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
       <div class="footer-group-links">
         <a href="#">Brand</a>
         <a href="#">Production</a>
-        <a href="#">Material &amp; Care</a>
         <a href="#">Instagram</a>
       </div>
     </details>
