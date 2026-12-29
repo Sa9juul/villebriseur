@@ -109,44 +109,44 @@
         ]
       },
       {
-        "navn": "Beige & Black",
-        "hex": "linear-gradient(135deg, #D3B48F 50%, #111111 50%)",
-        "mappe": "wave-beige",
-        "billedtekster": [
-          "Wave ankle-strap pump in beige leather with a black strap, side view"
-        ]
-      },
-      {
-        "navn": "Black & Beige",
-        "hex": "linear-gradient(135deg, #111111 50%, #D3B48F 50%)",
-        "mappe": "wave-black-beige",
-        "billedtekster": [
-          "Wave ankle-strap pump in black leather with a beige strap, side view"
-        ]
-      },
-      {
-        "navn": "Taupe",
-        "hex": "#8A7462",
-        "mappe": "wave-taupe",
-        "billedtekster": [
-          "Wave ankle-strap pump in taupe leather with an orange strap detail, side view"
-        ]
-      },
-      {
-        "navn": "Taupe & Orange",
-        "hex": "linear-gradient(135deg, #8A7462 50%, #E8761E 50%)",
-        "mappe": "wave-taupe-orange",
-        "billedtekster": [
-          "Wave ankle-strap pump in taupe leather with an orange strap, side view",
-          "Model in an ivory blazer wearing the Wave ankle-strap pump in taupe with an orange strap"
-        ]
-      },
-      {
         "navn": "Pearl",
         "hex": "#EDE6D6",
         "mappe": "wave-pearl",
         "billedtekster": [
-          "Wave ankle-strap pump in pearl satin with a light blue lining, side view"
+          "Wave ankle-strap pump in pearl with a gold buckle and light blue lining, side view"
+        ]
+      },
+      {
+        "navn": "Sand / Black",
+        "hex": "linear-gradient(135deg, #D9BC9C 50%, #111111 50%)",
+        "mappe": "wave-sand-black",
+        "billedtekster": [
+          "Wave ankle-strap pump in sand leather with a black strap, side view"
+        ]
+      },
+      {
+        "navn": "Black / Sand",
+        "hex": "linear-gradient(135deg, #111111 50%, #D9BC9C 50%)",
+        "mappe": "wave-black-sand",
+        "billedtekster": [
+          "Wave ankle-strap pump in black leather with a sand strap, side view"
+        ]
+      },
+      {
+        "navn": "Taupe / Orange Buckle",
+        "hex": "linear-gradient(135deg, #8A7462 76%, #E8761E 76%)",
+        "mappe": "wave-taupe-buckle",
+        "billedtekster": [
+          "Wave ankle-strap pump in taupe leather with an orange buckle, side view"
+        ]
+      },
+      {
+        "navn": "Taupe / Orange Cuff",
+        "hex": "linear-gradient(135deg, #8A7462 50%, #E8761E 50%)",
+        "mappe": "wave-taupe-cuff",
+        "billedtekster": [
+          "Wave ankle-strap pump in taupe leather with an orange cuff, side view",
+          "Wave ankle-strap pump in taupe with an orange cuff, worn by a model in an ivory blazer"
         ]
       }
     ],
