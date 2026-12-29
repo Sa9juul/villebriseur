@@ -164,7 +164,33 @@ function inline(html) {
   return html;
 }
 
-function write(name, html) {
+// Forhåndsvisning, når et link deles (iMessage, WhatsApp, Instagram, Facebook ...).
+// SITE_URL skal rettes, hvis siden flytter til sit eget domæne. Produktsider viser
+// produktets første billede; alle andre sider viser images/deling.jpg (1200 x 630).
+const SITE_URL = 'https://sa9juul.github.io/villebriseur/';
+const SITE_TEXT = 'Sculptural heels, sandals and boots.';
+function shareTags(name, html, share) {
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)[1]; // allerede escaped
+  const image = (share && share.image) || 'images/deling.jpg';
+  if (!fs.existsSync(path.join(ROOT, image))) throw new Error(`Mangler billede: ${image}`);
+  const text = esc((share && share.text) || SITE_TEXT);
+  const url = SITE_URL + (name === 'index.html' ? '' : name);
+  const wide = !(share && share.image);
+  return [
+    `<meta name="description" content="${text}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Villebriseur">',
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${text}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${SITE_URL}${image}">`,
+    ...(wide ? ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">'] : []),
+    `<meta name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}">`,
+  ].join('\n');
+}
+
+function write(name, html, share) {
+  html = html.replace('</title>', () => `</title>\n${shareTags(name, html, share)}`);
   const out = inline(html);
   fs.writeFileSync(path.join(ROOT, name), out);
   console.log(`${name.padEnd(28)} ${Math.round(out.length / 1024)} KB`);
@@ -222,7 +248,8 @@ for (const p of products) {
     .replace('{{NOTIFY_ENDPOINT}}', () => esc(NOTIFY_ENDPOINT))
     .replace('<!--RELATEREDE-->', () => related)
     .replace('<!--MENU-->', () => menu)
-    .replace('<!--FOOTER-->', () => footer));
+    .replace('<!--FOOTER-->', () => footer),
+    { image: imgs[0] && imgs[0].src, text: p.beskrivelse || `${p.type || p.navn} by Villebriseur.` });
 }
 
 // Shop-side: alle produkter i et gitter
