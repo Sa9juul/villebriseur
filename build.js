@@ -92,8 +92,8 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
     <details class="footer-group">
       <summary>Brand<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="footer-group-links">
-        <a href="#">Our Story</a>
-        <a href="#">Our Production</a>
+        <a href="#">Brand</a>
+        <a href="#">Production</a>
         <a href="#">Material &amp; Care</a>
         <a href="#">Instagram</a>
       </div>
@@ -141,7 +141,7 @@ ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n
     <p class="menu-label">Explore</p>
     <a href="the-brand.html">The brand</a>
     <a href="icons.html">Icons</a>
-    <a href="bridal.html">Bridal</a>
+    <a href="bridal.html">Something blue</a>
     <p class="menu-label">Villebriseur</p>
     <a href="#">About Villebriseur</a>
     <a href="#">Packaging</a>
@@ -289,10 +289,10 @@ function overview(file, title, list, section) {
   }
   write(file, html);
 }
-// Shop all: alle styles. Icons: alle undtagen bridal. Bridal: kun bridal.
+// Shop all: alle styles. Icons: alle undtagen bridal. Something blue: kun bridal.
 overview('shop.html', 'Shop all', products, null);
 overview('icons.html', 'Icons', products.filter((p) => !isBridal(p)), 'icons');
-overview('bridal.html', 'Bridal', products.filter(isBridal), 'bridal');
+overview('bridal.html', 'Something blue', products.filter(isBridal), 'bridal');
 
 // Konto-sider: Account (kunder, B2C) og Partner login (forhandlere, B2B), bygget
 // fra src/konto.html. Kun design indtil videre – login kobles på i Shopify senere.
