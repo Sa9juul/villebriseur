@@ -105,6 +105,7 @@ const footer = `  <a href="index.html" class="footer-logo"><img src="images/logo
         <a href="#">FAQ</a>
         <a href="#">Shipping</a>
         <a href="#">Returns</a>
+        <a href="stockists.html">Stockists</a>
       </div>
     </details>
     <details class="footer-group">
@@ -356,6 +357,16 @@ ${field('Message', '<textarea name="message" rows="4"></textarea>')}
     </form>
   </div>
   <p class="auth-switch">Shopping for yourself? <a href="account.html">Customer login</a></p>`,
+  },
+  // Forhandlerliste. Ligger i footeren under Customer service.
+  {
+    file: 'stockists.html',
+    title: 'Stockists',
+    body: `  <div class="page-intro">
+    <h1 class="page-title">Stockists</h1>
+    <p class="page-text">[List of stores that carry Villebriseur: name, address, city and country.]</p>
+  </div>
+  <p class="auth-switch">Would you like to carry Villebriseur? <a href="partner.html">Become a partner</a></p>`,
   },
 ];
 const kontoTpl = fs.readFileSync(path.join(SRC, 'konto.html'), 'utf8');
