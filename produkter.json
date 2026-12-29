@@ -93,6 +93,70 @@
     ]
   },
   {
+    "id": "wave",
+    "navn": "Wave",
+    "type": "Ankle-strap pointed-toe pump",
+    "pris": "4,600",
+    "udsolgt": "all",
+    "farver": [
+      { "navn": "Black", "hex": "#111111" },
+      {
+        "navn": "Espresso",
+        "hex": "#4A2C22",
+        "mappe": "wave-espresso",
+        "billedtekster": [
+          "Wave ankle-strap pump in espresso leather, side view"
+        ]
+      },
+      {
+        "navn": "Beige & Black",
+        "hex": "linear-gradient(135deg, #D3B48F 50%, #111111 50%)",
+        "mappe": "wave-beige",
+        "billedtekster": [
+          "Wave ankle-strap pump in beige leather with a black strap, side view"
+        ]
+      },
+      {
+        "navn": "Black & Beige",
+        "hex": "linear-gradient(135deg, #111111 50%, #D3B48F 50%)",
+        "mappe": "wave-black-beige",
+        "billedtekster": [
+          "Wave ankle-strap pump in black leather with a beige strap, side view"
+        ]
+      },
+      {
+        "navn": "Taupe",
+        "hex": "#8A7462",
+        "mappe": "wave-taupe",
+        "billedtekster": [
+          "Wave ankle-strap pump in taupe leather with an orange strap detail, side view"
+        ]
+      },
+      {
+        "navn": "Taupe & Orange",
+        "hex": "linear-gradient(135deg, #8A7462 50%, #E8761E 50%)",
+        "mappe": "wave-taupe-orange",
+        "billedtekster": [
+          "Wave ankle-strap pump in taupe leather with an orange strap, side view",
+          "Model in an ivory blazer wearing the Wave ankle-strap pump in taupe with an orange strap"
+        ]
+      },
+      {
+        "navn": "Pearl",
+        "hex": "#EDE6D6",
+        "mappe": "wave-pearl",
+        "billedtekster": [
+          "Wave ankle-strap pump in pearl satin with a light blue lining, side view"
+        ]
+      }
+    ],
+    "korttekst": "Wave ankle-strap pump in black leather, side view",
+    "billedtekster": [
+      "Wave ankle-strap pump in black leather, side view",
+      "Model in a dark grey blazer on stone steps wearing the Wave ankle-strap pump in black"
+    ]
+  },
+  {
     "id": "palma-bridal",
     "kollektion": "bridal",
     "navn": "Palma 2 Strap Sandal Bridal",

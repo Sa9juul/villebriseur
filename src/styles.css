@@ -310,7 +310,7 @@ img { display: block; }
 .field-row { display: flex; justify-content: flex-end; }
 .field-row a { text-decoration: underline; text-underline-offset: 3px; }
 
-.swatches { display: flex; gap: 10px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch {
   width: 30px; height: 30px; padding: 3px; display: flex; cursor: pointer; border-radius: 50%;
   background: transparent; border: 1px solid transparent;

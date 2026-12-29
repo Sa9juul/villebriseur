@@ -51,7 +51,8 @@ if (filter) {
         }
         const own = want && JSON.parse(card.dataset.variants)[want];
         const srcs = own || JSON.parse(card.dataset.base);
-        imgs.forEach((img, i) => { if (srcs[i]) img.src = srcs[i]; });
+        // Har farven kun ét billede, skjules hover-billedet
+        imgs.forEach((img, i) => { img.hidden = !srcs[i]; if (srcs[i]) img.src = srcs[i]; });
         card.href = own ? `${card.dataset.href}?color=${encodeURIComponent(want)}` : card.dataset.href;
       }
     });

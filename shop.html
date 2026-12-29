@@ -320,7 +320,7 @@ img { display: block; }
 .field-row { display: flex; justify-content: flex-end; }
 .field-row a { text-decoration: underline; text-underline-offset: 3px; }
 
-.swatches { display: flex; gap: 10px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch {
   width: 30px; height: 30px; padding: 3px; display: flex; cursor: pointer; border-radius: 50%;
   background: transparent; border: 1px solid transparent;
@@ -490,7 +490,7 @@ img { display: block; }
 <main class="shop">
   <div class="shop-head">
     <h1 class="shop-title">Shop all</h1>
-    <span class="shop-count">7 styles</span>
+    <span class="shop-count">8 styles</span>
   </div>
   <details class="filter">
     <summary class="filter-toggle">Filter<span class="filter-current"></span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -499,6 +499,10 @@ img { display: block; }
     <button class="filter-btn" aria-pressed="false" data-filter="Black"><span class="filter-dot" style="background:#111111"></span>Black</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Espresso"><span class="filter-dot" style="background:#3B2A20"></span>Espresso</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Light cognac"><span class="filter-dot" style="background:#B57A4A"></span>Light cognac</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="Beige &amp; Black"><span class="filter-dot" style="background:linear-gradient(135deg, #D3B48F 50%, #111111 50%)"></span>Beige &amp; Black</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="Black &amp; Beige"><span class="filter-dot" style="background:linear-gradient(135deg, #111111 50%, #D3B48F 50%)"></span>Black &amp; Beige</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="Taupe"><span class="filter-dot" style="background:#8A7462"></span>Taupe</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="Taupe &amp; Orange"><span class="filter-dot" style="background:linear-gradient(135deg, #8A7462 50%, #E8761E 50%)"></span>Taupe &amp; Orange</button>
     <button class="filter-btn" aria-pressed="false" data-filter="Pearl"><span class="filter-dot" style="background:#EDE6D6"></span>Pearl</button>
     </div>
   </details>
@@ -535,6 +539,13 @@ img { display: block; }
       <span class="shop-card-img"><span class="shop-card-track has-second"><img src="images/produkter/icon-pointed/01.jpg" alt="Villebriseur Icon Pointed Toe in black leather, side view"><img src="images/produkter/icon-pointed/02.jpg" alt="Model in an oversized black blazer wearing the Villebriseur Icon Pointed Toe"></span></span>
       <span class="shop-card-label">New arrival</span>
       <span class="shop-card-name">Villebriseur Icon Pointed Toe</span>
+      <span class="shop-card-type">Ankle-strap pointed-toe pump</span>
+      <span class="shop-card-price">4,600 DKK</span>
+    </a>
+    <a href="produkt-wave.html" class="shop-card" data-colors="Black|Espresso|Beige &amp; Black|Black &amp; Beige|Taupe|Taupe &amp; Orange|Pearl" data-variants="{&quot;Espresso&quot;:[&quot;images/produkter/wave-espresso/01.jpg&quot;],&quot;Beige &amp; Black&quot;:[&quot;images/produkter/wave-beige/01.jpg&quot;],&quot;Black &amp; Beige&quot;:[&quot;images/produkter/wave-black-beige/01.jpg&quot;],&quot;Taupe&quot;:[&quot;images/produkter/wave-taupe/01.jpg&quot;],&quot;Taupe &amp; Orange&quot;:[&quot;images/produkter/wave-taupe-orange/01.jpg&quot;,&quot;images/produkter/wave-taupe-orange/02.jpg&quot;],&quot;Pearl&quot;:[&quot;images/produkter/wave-pearl/01.jpg&quot;]}">
+      <span class="shop-card-img"><span class="shop-card-track has-second"><img src="images/produkter/wave/01.jpg" alt="Wave ankle-strap pump in black leather, side view"><img src="images/produkter/wave/02.jpg" alt="Model in a dark grey blazer on stone steps wearing the Wave ankle-strap pump in black"></span></span>
+      <span class="shop-card-label">New arrival</span>
+      <span class="shop-card-name">Wave</span>
       <span class="shop-card-type">Ankle-strap pointed-toe pump</span>
       <span class="shop-card-price">4,600 DKK</span>
     </a>
@@ -610,6 +621,7 @@ img { display: block; }
     <a href="produkt-mule-sort.html">Villebriseur Icon Classic</a>
     <a href="produkt-mule-moerkebrun.html">Villebriseur Sling-back</a>
     <a href="produkt-icon-pointed.html">Villebriseur Icon Pointed Toe</a>
+    <a href="produkt-wave.html">Wave</a>
     <a href="produkt-palma-bridal.html">Palma 2 Strap Sandal Bridal</a>
     <a href="produkt-pearl-mule.html">Villebriseur Pearl Mule</a>
     <p class="menu-label">Explore</p>
@@ -701,7 +713,8 @@ if (filter) {
         }
         const own = want && JSON.parse(card.dataset.variants)[want];
         const srcs = own || JSON.parse(card.dataset.base);
-        imgs.forEach((img, i) => { if (srcs[i]) img.src = srcs[i]; });
+        // Har farven kun ét billede, skjules hover-billedet
+        imgs.forEach((img, i) => { img.hidden = !srcs[i]; if (srcs[i]) img.src = srcs[i]; });
         card.href = own ? `${card.dataset.href}?color=${encodeURIComponent(want)}` : card.dataset.href;
       }
     });
